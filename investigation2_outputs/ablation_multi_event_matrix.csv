@@ -1,0 +1,31 @@
+Event_ID,Event_Name,Mw,Station,Ablation_Model,Max_Je,Max_Possible,Alert
+2019_ridgecrest,"Ridgecrest, USA",7.1,P595,Model_A_Troposphere,0,1,False
+2019_ridgecrest,"Ridgecrest, USA",7.1,P595,Model_B_Ionosphere,0,1,False
+2019_ridgecrest,"Ridgecrest, USA",7.1,P595,Model_C_Tropo_Iono,0,2,False
+2019_ridgecrest,"Ridgecrest, USA",7.1,P595,Model_D_Tropo_Iono_Composition,0,3,False
+2019_ridgecrest,"Ridgecrest, USA",7.1,P595,Model_E_Tropo_Iono_Geochemical,0,3,False
+2019_ridgecrest,"Ridgecrest, USA",7.1,P595,Model_F_Full_Validated,0,4,False
+2023_turkey,"Kahramanmaraş, Turkey",7.8,MERS,Model_A_Troposphere,0,1,False
+2023_turkey,"Kahramanmaraş, Turkey",7.8,MERS,Model_B_Ionosphere,0,1,False
+2023_turkey,"Kahramanmaraş, Turkey",7.8,MERS,Model_C_Tropo_Iono,0,2,False
+2023_turkey,"Kahramanmaraş, Turkey",7.8,MERS,Model_D_Tropo_Iono_Composition,0,3,False
+2023_turkey,"Kahramanmaraş, Turkey",7.8,MERS,Model_E_Tropo_Iono_Geochemical,0,3,False
+2023_turkey,"Kahramanmaraş, Turkey",7.8,MERS,Model_F_Full_Validated,0,4,False
+2024_noto,"Noto Peninsula, Japan",7.5,TSK2,Model_A_Troposphere,0,1,False
+2024_noto,"Noto Peninsula, Japan",7.5,TSK2,Model_B_Ionosphere,0,1,False
+2024_noto,"Noto Peninsula, Japan",7.5,TSK2,Model_C_Tropo_Iono,0,2,False
+2024_noto,"Noto Peninsula, Japan",7.5,TSK2,Model_D_Tropo_Iono_Composition,0,3,False
+2024_noto,"Noto Peninsula, Japan",7.5,TSK2,Model_E_Tropo_Iono_Geochemical,0,3,False
+2024_noto,"Noto Peninsula, Japan",7.5,TSK2,Model_F_Full_Validated,0,4,False
+2024_hyuganada,"Hyuga-nada, Japan",7.1,AIRA,Model_A_Troposphere,0,1,False
+2024_hyuganada,"Hyuga-nada, Japan",7.1,AIRA,Model_B_Ionosphere,0,1,False
+2024_hyuganada,"Hyuga-nada, Japan",7.1,AIRA,Model_C_Tropo_Iono,0,2,False
+2024_hyuganada,"Hyuga-nada, Japan",7.1,AIRA,Model_D_Tropo_Iono_Composition,0,3,False
+2024_hyuganada,"Hyuga-nada, Japan",7.1,AIRA,Model_E_Tropo_Iono_Geochemical,0,3,False
+2024_hyuganada,"Hyuga-nada, Japan",7.1,AIRA,Model_F_Full_Validated,0,4,False
+2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_A_Troposphere,0,1,False
+2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_B_Ionosphere,0,1,False
+2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_C_Tropo_Iono,0,2,False
+2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_D_Tropo_Iono_Composition,0,3,False
+2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_E_Tropo_Iono_Geochemical,0,3,False
+2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_F_Full_Validated,0,4,False

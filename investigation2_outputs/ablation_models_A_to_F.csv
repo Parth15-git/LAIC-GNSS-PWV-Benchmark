@@ -1,0 +1,7 @@
+Ablation_Model,Evaluated_Domains,Max_Coincidence_Je,Max_Possible_Domains,Cross_Layer_Alert
+Model_A_Troposphere,Troposphere,0,1,False
+Model_B_Ionosphere,Ionosphere,0,1,False
+Model_C_Tropo_Iono,"Troposphere, Ionosphere",0,2,False
+Model_D_Tropo_Iono_Composition,"Troposphere, Ionosphere, Composition",0,3,False
+Model_E_Tropo_Iono_Geochemical,"Troposphere, Ionosphere, Geochemical",0,3,False
+Model_F_Full_Validated,"Troposphere, Ionosphere, Composition, Geochemical",0,4,False

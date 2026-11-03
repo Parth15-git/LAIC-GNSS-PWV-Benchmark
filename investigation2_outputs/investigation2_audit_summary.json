@@ -1,0 +1,89 @@
+{
+  "window": [
+    "2025-01-02",
+    "2025-01-06"
+  ],
+  "ablation_models": {
+    "Model_A_Troposphere": {
+      "window": [
+        "2025-01-02",
+        "2025-01-06"
+      ],
+      "target_domains": [
+        "Troposphere"
+      ],
+      "max_coincidence_Je": 0,
+      "max_possible_domains": 1,
+      "cross_layer_coincidence": false
+    },
+    "Model_B_Ionosphere": {
+      "window": [
+        "2025-01-02",
+        "2025-01-06"
+      ],
+      "target_domains": [
+        "Ionosphere"
+      ],
+      "max_coincidence_Je": 0,
+      "max_possible_domains": 1,
+      "cross_layer_coincidence": false
+    },
+    "Model_C_Tropo_Iono": {
+      "window": [
+        "2025-01-02",
+        "2025-01-06"
+      ],
+      "target_domains": [
+        "Troposphere",
+        "Ionosphere"
+      ],
+      "max_coincidence_Je": 0,
+      "max_possible_domains": 2,
+      "cross_layer_coincidence": false
+    },
+    "Model_D_Tropo_Iono_Composition": {
+      "window": [
+        "2025-01-02",
+        "2025-01-06"
+      ],
+      "target_domains": [
+        "Troposphere",
+        "Ionosphere",
+        "Composition"
+      ],
+      "max_coincidence_Je": 0,
+      "max_possible_domains": 3,
+      "cross_layer_coincidence": false
+    },
+    "Model_E_Tropo_Iono_Geochemical": {
+      "window": [
+        "2025-01-02",
+        "2025-01-06"
+      ],
+      "target_domains": [
+        "Troposphere",
+        "Ionosphere",
+        "Geochemical"
+      ],
+      "max_coincidence_Je": 0,
+      "max_possible_domains": 3,
+      "cross_layer_coincidence": false
+    },
+    "Model_F_Full_Validated": {
+      "window": [
+        "2025-01-02",
+        "2025-01-06"
+      ],
+      "target_domains": [
+        "Troposphere",
+        "Ionosphere",
+        "Composition",
+        "Geochemical"
+      ],
+      "max_coincidence_Je": 0,
+      "max_possible_domains": 4,
+      "cross_layer_coincidence": false
+    }
+  },
+  "space_weather_disturbed_days": 5
+}

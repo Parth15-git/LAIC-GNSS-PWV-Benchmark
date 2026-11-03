@@ -1,0 +1,452 @@
+{
+  "2019_ridgecrest": {
+    "name": "Ridgecrest, USA",
+    "magnitude": 7.1,
+    "anchor_station": "P595",
+    "quiet_days_N": 76,
+    "gam_fitted_cleanly": true,
+    "space_weather_disturbed_days": 0,
+    "ablation_results": {
+      "Model_A_Troposphere": {
+        "window": [
+          "2019-07-01",
+          "2019-07-05"
+        ],
+        "target_domains": [
+          "Troposphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_B_Ionosphere": {
+        "window": [
+          "2019-07-01",
+          "2019-07-05"
+        ],
+        "target_domains": [
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_C_Tropo_Iono": {
+        "window": [
+          "2019-07-01",
+          "2019-07-05"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 2,
+        "cross_layer_coincidence": false
+      },
+      "Model_D_Tropo_Iono_Composition": {
+        "window": [
+          "2019-07-01",
+          "2019-07-05"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_E_Tropo_Iono_Geochemical": {
+        "window": [
+          "2019-07-01",
+          "2019-07-05"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_F_Full_Validated": {
+        "window": [
+          "2019-07-01",
+          "2019-07-05"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 4,
+        "cross_layer_coincidence": false
+      }
+    }
+  },
+  "2023_turkey": {
+    "name": "Kahramanmara\u015f, Turkey",
+    "magnitude": 7.8,
+    "anchor_station": "MERS",
+    "quiet_days_N": 74,
+    "gam_fitted_cleanly": true,
+    "space_weather_disturbed_days": 0,
+    "ablation_results": {
+      "Model_A_Troposphere": {
+        "window": [
+          "2023-02-01",
+          "2023-02-05"
+        ],
+        "target_domains": [
+          "Troposphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_B_Ionosphere": {
+        "window": [
+          "2023-02-01",
+          "2023-02-05"
+        ],
+        "target_domains": [
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_C_Tropo_Iono": {
+        "window": [
+          "2023-02-01",
+          "2023-02-05"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 2,
+        "cross_layer_coincidence": false
+      },
+      "Model_D_Tropo_Iono_Composition": {
+        "window": [
+          "2023-02-01",
+          "2023-02-05"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_E_Tropo_Iono_Geochemical": {
+        "window": [
+          "2023-02-01",
+          "2023-02-05"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_F_Full_Validated": {
+        "window": [
+          "2023-02-01",
+          "2023-02-05"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 4,
+        "cross_layer_coincidence": false
+      }
+    }
+  },
+  "2024_noto": {
+    "name": "Noto Peninsula, Japan",
+    "magnitude": 7.5,
+    "anchor_station": "TSK2",
+    "quiet_days_N": 76,
+    "gam_fitted_cleanly": true,
+    "space_weather_disturbed_days": 2,
+    "ablation_results": {
+      "Model_A_Troposphere": {
+        "window": [
+          "2023-12-27",
+          "2023-12-31"
+        ],
+        "target_domains": [
+          "Troposphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_B_Ionosphere": {
+        "window": [
+          "2023-12-27",
+          "2023-12-31"
+        ],
+        "target_domains": [
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_C_Tropo_Iono": {
+        "window": [
+          "2023-12-27",
+          "2023-12-31"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 2,
+        "cross_layer_coincidence": false
+      },
+      "Model_D_Tropo_Iono_Composition": {
+        "window": [
+          "2023-12-27",
+          "2023-12-31"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_E_Tropo_Iono_Geochemical": {
+        "window": [
+          "2023-12-27",
+          "2023-12-31"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_F_Full_Validated": {
+        "window": [
+          "2023-12-27",
+          "2023-12-31"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 4,
+        "cross_layer_coincidence": false
+      }
+    }
+  },
+  "2024_hyuganada": {
+    "name": "Hyuga-nada, Japan",
+    "magnitude": 7.1,
+    "anchor_station": "AIRA",
+    "quiet_days_N": 76,
+    "gam_fitted_cleanly": true,
+    "space_weather_disturbed_days": 3,
+    "ablation_results": {
+      "Model_A_Troposphere": {
+        "window": [
+          "2024-08-03",
+          "2024-08-07"
+        ],
+        "target_domains": [
+          "Troposphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_B_Ionosphere": {
+        "window": [
+          "2024-08-03",
+          "2024-08-07"
+        ],
+        "target_domains": [
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_C_Tropo_Iono": {
+        "window": [
+          "2024-08-03",
+          "2024-08-07"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 2,
+        "cross_layer_coincidence": false
+      },
+      "Model_D_Tropo_Iono_Composition": {
+        "window": [
+          "2024-08-03",
+          "2024-08-07"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_E_Tropo_Iono_Geochemical": {
+        "window": [
+          "2024-08-03",
+          "2024-08-07"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_F_Full_Validated": {
+        "window": [
+          "2024-08-03",
+          "2024-08-07"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 4,
+        "cross_layer_coincidence": false
+      }
+    }
+  },
+  "2025_tibet_nepal": {
+    "name": "Tibet-Nepal",
+    "magnitude": 7.1,
+    "anchor_station": "IITK",
+    "quiet_days_N": 76,
+    "gam_fitted_cleanly": true,
+    "space_weather_disturbed_days": 5,
+    "ablation_results": {
+      "Model_A_Troposphere": {
+        "window": [
+          "2025-01-02",
+          "2025-01-06"
+        ],
+        "target_domains": [
+          "Troposphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_B_Ionosphere": {
+        "window": [
+          "2025-01-02",
+          "2025-01-06"
+        ],
+        "target_domains": [
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 1,
+        "cross_layer_coincidence": false
+      },
+      "Model_C_Tropo_Iono": {
+        "window": [
+          "2025-01-02",
+          "2025-01-06"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 2,
+        "cross_layer_coincidence": false
+      },
+      "Model_D_Tropo_Iono_Composition": {
+        "window": [
+          "2025-01-02",
+          "2025-01-06"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_E_Tropo_Iono_Geochemical": {
+        "window": [
+          "2025-01-02",
+          "2025-01-06"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 3,
+        "cross_layer_coincidence": false
+      },
+      "Model_F_Full_Validated": {
+        "window": [
+          "2025-01-02",
+          "2025-01-06"
+        ],
+        "target_domains": [
+          "Troposphere",
+          "Ionosphere",
+          "Composition",
+          "Geochemical"
+        ],
+        "max_coincidence_Je": 0,
+        "max_possible_domains": 4,
+        "cross_layer_coincidence": false
+      }
+    }
+  }
+}
