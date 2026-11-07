@@ -3,9 +3,9 @@
     "name": "Ridgecrest, USA",
     "magnitude": 7.1,
     "anchor_station": "P595",
-    "quiet_days_N": 76,
-    "gam_fitted_cleanly": true,
-    "space_weather_disturbed_days": 0,
+    "valid_pwv_days": 92,
+    "valid_quiet_iono_days": 64,
+    "space_weather_disturbed_days": 28,
     "ablation_results": {
       "Model_A_Troposphere": {
         "window": [
@@ -93,9 +93,9 @@
     "name": "Kahramanmara\u015f, Turkey",
     "magnitude": 7.8,
     "anchor_station": "MERS",
-    "quiet_days_N": 74,
-    "gam_fitted_cleanly": true,
-    "space_weather_disturbed_days": 0,
+    "valid_pwv_days": 89,
+    "valid_quiet_iono_days": 28,
+    "space_weather_disturbed_days": 62,
     "ablation_results": {
       "Model_A_Troposphere": {
         "window": [
@@ -183,9 +183,9 @@
     "name": "Noto Peninsula, Japan",
     "magnitude": 7.5,
     "anchor_station": "TSK2",
-    "quiet_days_N": 76,
-    "gam_fitted_cleanly": true,
-    "space_weather_disturbed_days": 2,
+    "valid_pwv_days": 92,
+    "valid_quiet_iono_days": 54,
+    "space_weather_disturbed_days": 38,
     "ablation_results": {
       "Model_A_Troposphere": {
         "window": [
@@ -273,9 +273,9 @@
     "name": "Hyuga-nada, Japan",
     "magnitude": 7.1,
     "anchor_station": "AIRA",
-    "quiet_days_N": 76,
-    "gam_fitted_cleanly": true,
-    "space_weather_disturbed_days": 3,
+    "valid_pwv_days": 92,
+    "valid_quiet_iono_days": 41,
+    "space_weather_disturbed_days": 51,
     "ablation_results": {
       "Model_A_Troposphere": {
         "window": [
@@ -363,9 +363,9 @@
     "name": "Tibet-Nepal",
     "magnitude": 7.1,
     "anchor_station": "IITK",
-    "quiet_days_N": 76,
-    "gam_fitted_cleanly": true,
-    "space_weather_disturbed_days": 5,
+    "valid_pwv_days": 88,
+    "valid_quiet_iono_days": 32,
+    "space_weather_disturbed_days": 60,
     "ablation_results": {
       "Model_A_Troposphere": {
         "window": [
@@ -414,7 +414,7 @@
           "Ionosphere",
           "Composition"
         ],
-        "max_coincidence_Je": 0,
+        "max_coincidence_Je": 1,
         "max_possible_domains": 3,
         "cross_layer_coincidence": false
       },
@@ -443,7 +443,7 @@
           "Composition",
           "Geochemical"
         ],
-        "max_coincidence_Je": 0,
+        "max_coincidence_Je": 1,
         "max_possible_domains": 4,
         "cross_layer_coincidence": false
       }

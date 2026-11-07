@@ -26,6 +26,6 @@ Event_ID,Event_Name,Mw,Station,Ablation_Model,Max_Je,Max_Possible,Alert
 2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_A_Troposphere,0,1,False
 2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_B_Ionosphere,0,1,False
 2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_C_Tropo_Iono,0,2,False
-2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_D_Tropo_Iono_Composition,0,3,False
+2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_D_Tropo_Iono_Composition,1,3,False
 2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_E_Tropo_Iono_Geochemical,0,3,False
-2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_F_Full_Validated,0,4,False
+2025_tibet_nepal,Tibet-Nepal,7.1,IITK,Model_F_Full_Validated,1,4,False
