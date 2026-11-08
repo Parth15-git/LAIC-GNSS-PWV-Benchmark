@@ -1,0 +1,28 @@
+Event,Mw,Station,Model,Z2_Score,Tau_Conformal_05,Hit_5pct,Empirical_p,Abstained_Iono_Days
+2015 Gorkha-Nepal,7.8,LHAZ,Score_Model_A_Seis,2.698,3.16,False,0.146,3
+"2016 Kumamoto, Japan",7.0,AIRA,Score_Model_A_Seis,1.708,3.16,False,0.1397,5
+"2019 Ridgecrest, USA",7.1,P595,Score_Model_A_Seis,0.124,3.16,False,0.3824,0
+"2021 Fukushima, Japan",7.1,MIZU,Score_Model_A_Seis,-1.14,3.119,False,0.9559,0
+"2023 Kahramanmaras, Turkey",7.8,MERS,Score_Model_A_Seis,0.0,3.132,False,0.6471,0
+"2024 Noto Peninsula, Japan",7.5,TSK2,Score_Model_A_Seis,-0.935,3.132,False,0.9559,0
+"2024 Hualien, Taiwan",7.4,TWTF,Score_Model_A_Seis,1.115,3.16,False,0.2132,2
+"2024 Hyuga-nada, Japan",7.1,AIRA,Score_Model_A_Seis,-1.103,3.16,False,0.9632,3
+2025 Tibet-Nepal,7.1,IITK,Score_Model_A_Seis,-0.087,3.16,False,0.7279,4
+2015 Gorkha-Nepal,7.8,LHAZ,Score_Model_B_PWV,2.008,1.81,True,0.0438,3
+"2016 Kumamoto, Japan",7.0,AIRA,Score_Model_B_PWV,2.333,1.81,True,0.0441,5
+"2019 Ridgecrest, USA",7.1,P595,Score_Model_B_PWV,-2.146,1.761,False,0.9706,0
+"2021 Fukushima, Japan",7.1,MIZU,Score_Model_B_PWV,-0.862,1.81,False,0.8456,0
+"2023 Kahramanmaras, Turkey",7.8,MERS,Score_Model_B_PWV,-0.153,1.716,False,0.6471,0
+"2024 Noto Peninsula, Japan",7.5,TSK2,Score_Model_B_PWV,-0.821,1.761,False,0.8456,0
+"2024 Hualien, Taiwan",7.4,TWTF,Score_Model_B_PWV,2.632,1.81,True,0.0368,2
+"2024 Hyuga-nada, Japan",7.1,AIRA,Score_Model_B_PWV,-0.838,1.81,False,0.8529,3
+2025 Tibet-Nepal,7.1,IITK,Score_Model_B_PWV,-0.097,1.81,False,0.6103,4
+2015 Gorkha-Nepal,7.8,LHAZ,Score_Model_G_LAIC_GUARD,3.824,2.188,True,0.0146,3
+"2016 Kumamoto, Japan",7.0,AIRA,Score_Model_G_LAIC_GUARD,4.642,2.418,True,0.0074,5
+"2019 Ridgecrest, USA",7.1,P595,Score_Model_G_LAIC_GUARD,0.734,2.418,False,0.2353,0
+"2021 Fukushima, Japan",7.1,MIZU,Score_Model_G_LAIC_GUARD,-1.122,2.226,False,0.9559,0
+"2023 Kahramanmaras, Turkey",7.8,MERS,Score_Model_G_LAIC_GUARD,0.025,2.197,False,0.4706,0
+"2024 Noto Peninsula, Japan",7.5,TSK2,Score_Model_G_LAIC_GUARD,-0.78,2.418,False,0.8676,0
+"2024 Hualien, Taiwan",7.4,TWTF,Score_Model_G_LAIC_GUARD,2.288,2.197,True,0.0588,2
+"2024 Hyuga-nada, Japan",7.1,AIRA,Score_Model_G_LAIC_GUARD,-1.599,2.418,False,0.9779,3
+2025 Tibet-Nepal,7.1,IITK,Score_Model_G_LAIC_GUARD,0.203,2.344,False,0.3897,4
