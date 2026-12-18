@@ -1,0 +1,130 @@
+% Geophysical Research Letters submission version (AGU draft layout: single column, double spaced, line numbers).
+% AGU's agujournal2019 class is recommended but not required at initial submission (AGU LaTeX submission
+% guidelines, Jan 2023); paste the sections below into the official Overleaf GRL template at revision.
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,url}
+\usepackage{setspace}
+\usepackage[mathlines]{lineno}
+\usepackage{apacite}
+\graphicspath{{../../census_outputs/}}
+\input{../../census_numbers.tex}
+\input{../../hourly_numbers.tex}
+\input{../../paper_numbers.tex}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries No Water-Vapor or Ionospheric Precursors Before Large Earthquakes in a Pre-Registered Global Census}\\[1em]
+Parth Jichkar$^{1}$\\[0.5em]
+{\small $^{1}$Department of Electronics and Communication Engineering, MIT World Peace University, Pune, India}\\[0.5em]
+{\small Corresponding author: Parth Jichkar (parth.jichkar@mitwpu.edu.in)}
+\end{center}
+
+\section*{Key Points}
+\begin{itemize}
+\item A pre-registered census of 176 large earthquakes finds no water vapor or ionospheric anomaly before rupture beyond chance
+\item Distant control stations and placebo epicenters show as many anomalies as stations near the rupture
+\item A nominal nighttime ionospheric excess did not replicate in 182 independent smaller earthquakes
+\end{itemize}
+
+\doublespacing
+\linenumbers
+
+\begin{abstract}
+Reported water-vapor and ionospheric anomalies before large earthquakes rest mostly on single-event studies with uncalibrated thresholds. We test them on all \UngN{} declustered shallow $M \ge 7$ earthquakes of 2008 to mid-2025 under a pre-registered analysis, using precipitable water vapor (PWV) at \CenPairsPWV{} GNSS station--event pairs and total electron content (TEC) from global maps at each epicenter. Against thresholds calibrated on seismically quiet windows, \CenHitsPWV{} of \CenNevPWV{} events had PWV anomalies (\CenExpPWV{} expected) and \CenHitsIono{} of \CenNevIono{} had TEC anomalies (\CenExpIono{} expected). Far-field control stations were anomalous as often as near stations, weather reanalysis explained the PWV candidates, a nominal nighttime TEC excess did not replicate on \RepN{} independent earthquakes, and the final 24~h showed no signal. We exclude 3-day anomalies of 10~mm PWV or 1.5~TECU before more than 20--30\% of large earthquakes.
+\end{abstract}
+
+\section*{Plain Language Summary}
+Many studies report that the air above an earthquake zone becomes unusually moist, or the upper atmosphere unusually charged, days before a large earthquake. Most look at one earthquake at a time and do not check how often the same ``anomalies'' occur on ordinary days. We fixed our rules in writing before looking at any results and then tested every large shallow earthquake from 2008 to 2025 for which data exist. We used GPS stations, which measure the water vapor above them, and global maps of electrons in the upper atmosphere. Anomalies before earthquakes were no more common than on random days. Stations far from the earthquake showed them as often as nearby stations, most water-vapor spikes were ordinary weather, and one promising nighttime signal disappeared when we repeated the test on new earthquakes. The popular detection rule used in many studies flags almost half of all periods whether or not an earthquake follows. Precursors of the kind usually reported, if they exist at all, must be small or rare.
+
+\section{Introduction}
+The lithosphere--atmosphere--ionosphere coupling hypothesis holds that stress accumulation before large earthquakes perturbs near-surface ionization, water vapor and the ionospheric plasma \cite{pulinets2004,ouzounov2007}. Many studies report anomalies in GNSS precipitable water vapor (PWV) or vertical total electron content (VTEC) days before individual $M \ge 6.5$ events \cite{xie2021,haider2024,akhoondzadeh2023}, usually as an excursion beyond $\mu \pm 2\sigma$ of a short trailing window. Such designs lack a false-alarm rate on dates without earthquakes \cite{geller1997,zechar2008testing}, are vulnerable to seasonal and weather variability, and cannot test the physical prediction that a tectonic effect is stronger inside the preparation zone of radius $R_D = 10^{0.43M}$~km \cite{dobrovolsky1979} than outside it. Large-sample ionospheric studies disagree \cite{le2011,thomas2017,cullen2024}, multi-event tests of water vapor are rare \cite{jiao2022}, and a recent global GNSS stack before large earthquakes \cite{bletery2023} lost its signal once network-wide noise was removed \cite{bletery2024}.
+
+We test PWV and VTEC precursors on a complete census of large earthquakes, with hypotheses, statistics and a decision rule fixed in a plan committed before any outcome was scored \cite{nosek2018}, controls for distance, weather and geomagnetic activity, and an out-of-sample replication.
+
+\section{Data and Methods}
+\textbf{Census.} From USGS ComCat \cite{data_comcat} we take all $M \ge 7.0$ events shallower than 70~km between 2008-01-01 and 2025-07-01 and remove events preceded within 30 days and 300~km by an event of equal or larger magnitude, leaving \UngN{} mainshocks (Figure~\ref{fig:map}). The pre-event window is UTC days $[-10,-1]$.
+
+\textbf{PWV.} Five-minute PWV from the Nevada Geodetic Laboratory IGS20 troposphere archive \cite{blewitt2018,boehm2006,bevis1992} is averaged over UTC days. For each event we use the three nearest stations within $R_D$ that meet data-availability requirements and one far-field control at 1.5--3\,$R_D$ on a similar latitude. Each day is standardized against a leap-safe day-of-year reference that excludes all days within 45 days, so neither season nor the anomaly itself enters the baseline. The window statistic is the second-largest daily score.
+
+\textbf{TEC.} CODE final global ionospheric maps \cite{data_code,schaer1999} give VTEC at each epicenter minus the mean of four points on the same latitude at $\pm45^\circ$ and $\pm90^\circ$ longitude ($\Delta$VTEC), which removes solar and storm-time variation common to the latitude band. Days with $K_p \ge 4$ or $D_{st} \le -50$~nT in OMNI data \cite{data_omni,king2005} are removed. Each window is standardized against the 28 preceding days and scored two-sided.
+
+\textbf{Calibration and tests.} Every record is divided into 10-day windows; windows free of $M \ge 5.5$ events within 300~km and $M \ge 6.5$ within 800~km are ``quiet''. The threshold $k^*$ is the 5\% order statistic of quiet windows more than 180 days from the event, and a site is a hit if two days exceed it. An event is a hit if any of its sites is. A new window exceeds the $m$-th largest of $n$ calibration scores with probability $(m+1)/(n+1)$, which we use as the null hit probability; the pre-registered plan used $m/n$, and both are reported (Table~\ref{tab:tests}). Primary tests compare event-hit counts with their Poisson--binomial null at $\alpha = 0.025$ per data type. Secondary analyses are a distance dose--response test, a comparison of near and control stations, superposed-epoch stacks against placebo stacks, ERA5 re-scoring of candidates \cite{hersbach2020,data_era5}, and injection experiments that convert the result into an exclusion region. Text~S1 gives details.
+
+\section{Results}
+\textbf{Water vapor.} \CenHitsPWV{} of \CenNevPWV{} events were hits against \CenExpPWV{} expected ($p = \CenPPWV$). Near stations were hits in \NearRate{} and far-control stations in \CtrlRate{} of cases, the dose--response correlation with $d/R_D$ was $\rho = \CenRho$ (95\% CI \CenRhoLo{} to \CenRhoHi), of the wrong sign for a tectonic source, and the stack stayed within its placebo band before the mainshock (Figure~\ref{fig:pwv}). Among \EraAttr{} candidate pairs with $p < 0.10$, daily GNSS and ERA5 water vapor correlated at a median $r = \EraR$, and all but \EraResid{} of \EraRaw{} raw hits vanished after ERA5 was subtracted.
+
+\textbf{Ionosphere.} \CenHitsIono{} of \CenNevIono{} geomagnetically quiet events were $\Delta$VTEC hits against \CenExpIono{} expected ($p = \CenPIono$); without the gate, \UngHits{} of \UngN{} against \UngExp{} (Figure~\ref{fig:iono}). A secondary night-time variant gave \NightHits{} hits against \NightExp{} expected ($p = \NightP$; $p = \NightPPre$ under the pre-registered null), including the 2011 March 9 foreshock of the Tohoku earthquake. The hits were split between enhancements and depletions with no common lead time, and pseudo-epicenters shifted by $\pm120^\circ$ and $180^\circ$ in longitude on the same dates gave \PlaceboOneTwenty, \PlaceboOneEighty{} and \PlaceboMinusOneTwenty{} hits. In a replication specified before scoring, \RepK{} of \RepN{} independent $6.5 \le M < 7$ earthquakes were hits against \RepExp{} expected ($p = \RepP$), and placebo epicenters were hits in \RepPlaceboRate{} of cases: the excess did not replicate.
+
+\textbf{Final 24 hours.} In a further pre-registered test at hourly (PWV) and 2-hourly ($\Delta$VTEC) resolution, \HrK{} of \HrN{} and \HiK{} of \HiN{} events were hits against \HrExp{} and \HiExp{} expected (Figure~S3). Without the geomagnetic gate, \HuStorm{} of \HuK{} $\Delta$VTEC hits fell in windows that touch a disturbed day, although only \HuStormFrac{} of windows do.
+
+\textbf{The conventional rule and exclusion limits.} The trailing-30-day $\mu \pm 2\sigma$ rule flagged \LitEvPWV{} of pre-event PWV windows and \LitQPWV{} of quiet windows (\LitEvIono{} and \LitQIono{} for VTEC; Figure~S2). Injecting 3-day anomalies into each site's quiet windows shows that a PWV anomaly of $2\sigma$ (about 10~mm) before 20\% or more of $M \ge 7$ earthquakes, or a $\Delta$VTEC anomaly of $2\sigma$ (1.5~TECU) before 30\% or more, would have been detected at 95\% confidence (Figure~\ref{fig:exclusion}).
+
+\begin{table}[t]
+\centering
+\caption{Event-level tests. Expected hits use the exact null $(m+1)/(n+1)$, with the pre-registered $m/n$ null in brackets; one-sided Poisson--binomial $p$.}
+\label{tab:tests}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Test & $n$ & Hits & Expected & $p$ \\
+\midrule
+PWV, 10 days (primary) & \CenNevPWV & \CenHitsPWV & \CenExpPWV{} [\CenExpPWVpre] & \CenPPWV{} [\CenPPWVpre] \\
+$\Delta$VTEC, 10 days, gated (primary) & \CenNevIono & \CenHitsIono & \CenExpIono{} [\CenExpIonopre] & \CenPIono{} [\CenPIonopre] \\
+$\Delta$VTEC, 10 days, ungated & \UngN & \UngHits & \UngExp & \UngP \\
+$\Delta$VTEC, night-time, gated & \CenNevIono & \NightHits & \NightExp{} [\NightExpPre] & \NightP{} [\NightPPre] \\
+\quad replication, $6.5 \le M < 7$ & \RepN & \RepK & [\RepExp] & [\RepP] \\
+PWV, hourly, final 24 h & \HrN & \HrK & \HrExp & \HrP \\
+$\Delta$VTEC, 2-hourly, final 24 h & \HiN & \HiK & \HiExp & \HiP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig_Census_Map.png}
+\caption{The census: earthquakes scored in the water-vapor arm (squares) and the ionospheric arm (circles, size by magnitude), the GNSS near stations, and the far-control stations.}
+\label{fig:map}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig_PWV_Census.png}
+\caption{Water vapor. (a) Nearest-station pre-event $p$-values for \CenNevPWV{} events against the uniform null. (b) Superposed-epoch mean $Z$ with the 95\% band of 1000 placebo stacks. (c) $-\log_{10}p$ against distance in units of $R_D$ for near and far-control stations; black, bin means.}
+\label{fig:pwv}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig_Iono_Census.png}
+\caption{Ionosphere (daily $\Delta$VTEC, geomagnetically gated). (a) Pre-event $p$-values for \CenNevIono{} epicenters. (b) Superposed-epoch mean $Z$ with the 95\% placebo band.}
+\label{fig:iono}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig_Exclusion.png}
+\caption{Combinations of 3-day anomaly amplitude and the fraction of $M \ge 7$ earthquakes carrying it that are excluded at 95\% by the observed hit counts.}
+\label{fig:exclusion}
+\end{figure}
+
+\section{Discussion and Conclusions}
+Neither data type shows a pre-seismic signal that survives calibration, and the physical predictions of the coupling hypothesis fail where they can be tested: anomalies are as frequent two preparation radii away as inside them and as frequent at pseudo-epicenters as at real ones. Three lessons generalize. First, controls decide: event-date windows were hits slightly more often than nominal at near and far stations alike, which a study without controls would read as a weak precursor. Second, secondary variants generate candidates that independent samples remove; the night-time result, set in a single-event narrative around the Tohoku foreshock, would have read as a discovery. Third, the order-statistic null is $(m+1)/(n+1)$, not $m/n$, a 10--25\% relative error with typical calibration sets that inflates significance across a census.
+
+The test is limited to daily and hourly resolution and cannot address minute-scale ionospheric claims, which need 30-s receiver TEC; global maps smooth local structure; station coverage favors well-instrumented regions; and NGL PWV and ERA5 both draw on ECMWF fields. Within these limits, any common precursor in GNSS PWV or map VTEC must be smaller than about $2\sigma$ or present before fewer than 20--30\% of large earthquakes. We recommend that precursor claims report quiet-window false-alarm rates, far-field and placebo controls, and an out-of-sample test.
+
+\section*{Open Research}
+Earthquake data are from the USGS ComCat \cite{data_comcat}; GNSS troposphere solutions from the Nevada Geodetic Laboratory (\url{https://geodesy.unr.edu/gps_timeseries/IGS20/trop/}; \citeNP{blewitt2018}); global ionospheric maps from CODE \cite{data_code}; OMNI hourly data from NASA SPDF \cite{data_omni}; and ERA5 total-column water vapor from the Copernicus Climate Change Service \cite{data_era5}. The analysis code, pre-registered plan, per-file SHA-256 provenance logs and all output tables are at \url{https://github.com/Parth15-git/LAIC-GNSS-PWV-Benchmark}. % TODO(author): archive a release on Zenodo and cite its DOI here; AGU requires a persistent identifier for code.
+
+\section*{Acknowledgments}
+% TODO(author): review this disclosure and adjust it to describe your actual use of AI tools.
+The author thanks the data centers listed under Open Research. Generative AI (Claude, Anthropic) was used to assist in auditing earlier analyses, writing and testing the analysis code, and drafting and editing the text; the author reviewed and verified all code, results and text and takes full responsibility for the content.
+
+\singlespacing
+\bibliographystyle{apacite}
+\bibliography{refs}
+
+\end{document}
