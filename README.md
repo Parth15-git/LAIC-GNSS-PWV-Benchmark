@@ -24,6 +24,8 @@ census of declustered shallow M >= 7.0 earthquakes (2008 to mid-2025) under a pr
 - VTEC: 5 / 115 vs 6.5 expected (p = 0.78); ungated 10 / 176 vs 9.5.
 - A nominal night-time VTEC excess (12 vs 6.5, p = 0.028) did not appear at placebo epicentres and did not replicate
   (9 / 182 vs 8.0, p = 0.40).
+- Final 24 h before rupture (Addendum B, hourly PWV / 2-hourly dVTEC): 7 / 156 vs 8.1 and 5 / 97 vs 4.9 expected;
+  the ungated dVTEC excess (14 vs 8.9) comes from windows touching geomagnetic storms (9 of 14 hits).
 - The conventional 2-sigma rule flags ~45-50 % of windows before earthquakes and ~41-48 % of random quiet windows.
 - 95 % exclusion: 3-day anomalies of ~10 mm PWV (2 sigma) before >= 20 % of M >= 7 earthquakes, or ~1.5 TECU before
   >= 30 %, are ruled out.
@@ -43,7 +45,13 @@ python -m census.score_iono            # Arm 2
 python -m census.explore_placebo_epicentre   # exploratory (labelled as such)
 python -m census.replicate             # Addendum A replication
 python -m census.stats                 # tests, figures, census_numbers.tex
+python -m census.hourly fetch && python -m census.hourly score && python -m census.hourly report   # Addendum B
 python -m pytest tests/
+```
+
+## Compile the paper
+```bash
+pdflatex -output-directory=build main.tex && pdflatex -output-directory=build main.tex   # -> build/main.pdf
 ```
 
 ## Files

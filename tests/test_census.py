@@ -65,3 +65,18 @@ def test_fast_parser_identical_to_step13():
         b = parse_zip(f)
         assert a.index.equals(b.index)
         assert np.allclose(a.to_numpy(float), b.to_numpy(float), rtol=0, atol=1e-9, equal_nan=True)
+
+
+def test_same_hour_z_removes_diurnal_cycle_and_excludes_self():
+    from census.hourly import same_hour_z, window_stat
+    idx = pd.date_range("2020-01-01", periods=24 * 40, freq="1h")
+    rng = np.random.default_rng(1)
+    x = pd.Series(10 + 5 * np.sin(2 * np.pi * idx.hour / 24) + rng.normal(0, 0.2, len(idx)), index=idx)
+    z = same_hour_z(x, 24)
+    assert z.iloc[: 24 * 10].isna().all()            # fewer than 10 reference days: no score
+    assert abs(z.iloc[24 * 20:].median()) < 0.3      # diurnal cycle removed
+    x.iloc[24 * 30 + 5] += 50.0                      # a spike must not enter its own reference
+    z2 = same_hour_z(x, 24)
+    assert z2.iloc[24 * 30 + 5] > 50
+    s, v = window_stat(z2, idx[24 * 30 + 10], 24, "1h", False, 20)
+    assert np.isfinite(s) and v.max() > 50
