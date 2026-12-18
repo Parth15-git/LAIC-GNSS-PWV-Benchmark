@@ -2,17 +2,16 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{multirow}
 \usepackage{url}
 \usepackage{hyperref}
 \usepackage{cite}
 
-% Load programmatic macros generated from Step13_run_manifest.json
-\input{paper_numbers.tex}
+\input{paper_numbers.tex}   % Step 13 five-event benchmark (step13_final_pipeline.py)
+\input{census_numbers.tex}  % Global census (census/stats.py)
 
 \begin{document}
 
-\title{A False-Alarm-Calibrated Benchmark of GNSS Tropospheric and Multi-Layer Observations Before Large Earthquakes}
+\title{%TITLE%}
 
 \author{Parth~Jichkar%
 \thanks{P.~Jichkar is with the Department of Electronics and Communication Engineering and the COSMOS Astronomy and Ground Station Club, MIT World Peace University, Pune 411038, Maharashtra, India (e-mail: parth.jichkar@mitwpu.edu.in).}}
@@ -20,349 +19,100 @@
 \maketitle
 
 \begin{abstract}
-Retrospective studies of Lithosphere--Atmosphere--Ionosphere Coupling (LAIC) frequently report anomalies in Global Navigation Satellite System (GNSS) precipitable water vapour (PWV), ionospheric total electron content, and atmospheric trace gases within 1 to 30 days prior to major earthquakes using short-window heuristic thresholds ($\mu \pm 2\sigma$). However, such methods are rarely evaluated across multi-year non-seismic control periods to establish their empirical False Alarm Rate (FAR) or screened against synoptic meteorology and space-weather confounders. Here we present a leak-free, false-alarm-calibrated statistical benchmark structured into two partitioned investigations across a convenience sample of five $M_w \ge 7.1$ earthquakes (2015--2025): 2024 Noto Peninsula ($M_w$~7.5), 2024 Hyuga-nada ($M_w$~7.1), 2025 Tibet--Nepal ($M_w$~7.1), 2019 Ridgecrest ($M_w$~7.1), and 2023 Kahramanmara\c{s} ($M_w$~7.8). 
-
-Investigation~1 establishes an 11-year homogeneous baseline (2015--2025) strictly restricted to ground GNSS PWV (Nevada Geodetic Laboratory SINEX\_TRO solutions) calibrated against $\NumCommonQuietWindows$ catalog-certified quiet windows to lock the target FAR at $\le 5.0\%$ (achieved held-out placebo FAR $= \PlaceboFarRawOneSided$). Across the pre-declared primary family, $\CoreHits$ core earthquakes (95\% Clopper--Pearson CI: $\CoreCI$; smallest Holm-adjusted $p = \CoreMinHolmP$) and $\AllHits$ total earthquakes (95\% CI: $\AllCI$; smallest Holm-adjusted $p = \AllMinHolmP$) exceeded the locked threshold, with $\MultiverseHits$ hits ($0.0\%$) across all reliable variants. Deseasonalized GNSS PWV anomalies correlate with ERA5 total-column water vapour reanalysis at $r_Z = \AnomCorrMin\text{--}\AnomCorrMax$, demonstrating that pre-event excursions represent synoptic weather systems reproduced to within $\sim 1\text{ mm}$.
-
-Investigation~2 extends the observation space over the common-period Sentinel-5P era (2018--2025) into regional ionospheric parameters (VTEC, ROT, ROTI), atmospheric trace gases ($\mathrm{CO}, \mathrm{CH}_4, \mathrm{NO}_2, \mathrm{SO}_2$), and geochemical subsurface channels under strict zero-imputation masking. Enforcing anti-collinearity domain collapsing and OMNIWeb space-weather gating ($\mathrm{Kp} \ge 3.0, \mathrm{Dst} \le -30\text{ nT}$), an ablation suite across Models~A through F demonstrates that all candidate multi-layer coincidence indices evaluate to $J_e = 0$ ($0/5$ candidate alerts, $0.0\%$). Apparent ionospheric excursions prior to the Noto, Hyuga-nada, and Tibet--Nepal mainshocks were directly produced by solar flares and geomagnetic storms.
+%ABSTRACT%
 \end{abstract}
 
 \begin{IEEEkeywords}
-GNSS meteorology, precipitable water vapour (PWV), ionosphere, Sentinel-5P TROPOMI, space weather, earthquake anomaly benchmarking, false-alarm calibration, ERA5 reanalysis, null-hypothesis testing.
+GNSS meteorology, precipitable water vapour, ionospheric total electron content, earthquake precursors, false-alarm calibration, pre-registration, superposed epoch analysis, Dobrovolsky radius.
 \end{IEEEkeywords}
 
 \section{Introduction}
-The Lithosphere--Atmosphere--Ionosphere Coupling (LAIC) hypothesis proposes that tectonic stress accumulation prior to large earthquakes may alter near-surface air ionization, latent heat release, lower-tropospheric refractivity, and plasma density in the ionosphere \cite{pulinets2004, ouzounov2007}. Over the past decade, numerous retrospective case studies have reported anomalous excursions in Global Navigation Satellite System (GNSS) Zenith Total Delay (ZTD), Precipitable Water Vapour (PWV), and Vertical Total Electron Content (VTEC) within 1 to 30 days before $M_w \ge 6.5$ mainshocks \cite{shah2020, tariq2023, akhoondzadeh2023}.
+\IEEEPARstart{T}{he} lithosphere--atmosphere--ionosphere coupling (LAIC) hypothesis holds that stress accumulation before large earthquakes perturbs near-surface ionisation, latent-heat flux, tropospheric water vapour and, through atmospheric electric fields, the ionospheric plasma \cite{pulinets2004, ouzounov2007}. A large case-study literature reports anomalies in GNSS precipitable water vapour (PWV) and vertical total electron content (VTEC) days to weeks before individual $M \ge 6.5$ earthquakes \cite{shah2020, tariq2023, akhoondzadeh2023}. Most of these studies flag an excursion beyond $\mu \pm 2\sigma$ of a short trailing window and examine one event.
 
-Despite these reports, statistical evaluations of earthquake anomaly claims have identified recurring methodological pitfalls that inflate false positives \cite{geller1997, masci2015, thomas2017, zechar2008testing}:[cite: 1]
+Such designs cannot distinguish a precursor from noise, for three reasons. First, a detection rule has no meaning without its false-alarm rate on dates with no earthquake \cite{geller1997, zechar2008testing}. Second, a short reference window that does not remove the seasonal cycle converts ordinary seasonal moistening into apparent anomalies (Section~\ref{sec:artifact}). Third, a single event cannot test the physical predictions of LAIC: an effect that is tectonic in origin should be stronger close to the rupture than outside the Dobrovolsky preparation zone \cite{dobrovolsky1979}, and should not appear at control sites. Where large samples have been examined, the ionospheric evidence has been mixed: an analysis of 736 $M \ge 6$ events reported a pre-seismic TEC reduction \cite{le2011}, whereas an analysis of 1279 declustered $M \ge 6$ events found no significant change \cite{thomas2017}, and superposed-epoch analyses give region-dependent results \cite{cullen2024}. For tropospheric water vapour, multi-event tests remain rare; the largest we are aware of combines several satellite parameters with synthetic-earthquake controls \cite{jiao2022}. No study has tested ground-based GNSS PWV across a complete earthquake census under a calibrated false-alarm rate.
+
+Recent debate over a global stack of GNSS positions before 90 $M \ge 7$ earthquakes \cite{bletery2023} illustrates both the leverage of census-scale GNSS analysis and its main pitfall: the reported precursory signal disappeared once network-wide common-mode noise was removed, a point the original authors accepted \cite{bletery2024}. A precursor search therefore needs explicit controls for signals that are shared across large areas, which for water vapour means synoptic weather and for the ionosphere means solar and geomagnetic forcing.
+
+This paper makes four contributions:
 \begin{enumerate}
-    \item \textbf{Unquantified Quiet-Period False Alarm Rates:} Standard studies frequently apply a 15-to-30-day moving $\mu \pm 2\sigma$ threshold to a single pre-earthquake time series without testing how often the same rule triggers during non-seismic periods.
-    \item \textbf{Baseline Contamination Across Year Boundaries:} Leave-one-calendar-year-out seasonal baselines allow late-December storms to leak into early-January reference pools, distorting baseline spreads around New Year boundaries.
-    \item \textbf{Confounding by Synoptic Weather Systems:} Mid-latitude barometric fronts and winter troughs produce multi-millimeter PWV jumps over hundreds of kilometers. Without comparing GNSS PWV against numerical weather reanalysis or enforcing a physical instrument-noise floor on difference series, sub-millimeter differences can be over-interpreted as tectonic signals.
-    \item \textbf{Geomagnetic and Space-Weather Contamination:} Ionospheric TEC variations during active solar-terrestrial conditions are frequently misattributed to crustal deformation in the absence of explicit geomagnetic storm gating.[cite: 1]
-    \item \textbf{Multiplicative Conjunction and Missing Data Imputation:} Arbitrary interpolation of orbital satellite gaps or conjunction of collinear observables creates synthetic anomalies.[cite: 1]
+\item A \textbf{complete, rule-based census} of all \CenNevIono{} declustered shallow $M \ge 7.0$ earthquakes of 2008--mid-2025 with usable data: \CenNevPWV{} events with \CenPairsPWV{} NGL station--event pairs for PWV, and \CenNevIono{} epicentres for VTEC.
+\item A \textbf{pre-registered analysis}: hypotheses, statistics, thresholds and decision rule were fixed in a plan whose SHA-256 is recorded in every run manifest before any census outcome was scored.
+\item \textbf{Calibrated detection with physical controls}: false-alarm rates are locked on held-out, catalogue-certified quiet windows at each site; LAIC's distance prediction is tested directly (dose--response against $d/R_D$ and far-field control stations); synoptic weather is removed with ERA5 \cite{hersbach2020}; and solar/geomagnetic forcing with spatial differencing and an OMNI geomagnetic gate \cite{king2005}.
+\item \textbf{Upper bounds instead of anecdotes}: injection-recovery experiments translate the result into an exclusion region in the plane of anomaly amplitude (mm, TECU) and the fraction of earthquakes that carry it.
 \end{enumerate}
+We also replicate the conventional $\mu \pm 2\sigma$ rule across the census to measure how often it fires before earthquakes and on random dates.
 
-To address these vulnerabilities, this study introduces a two-part, false-alarm-calibrated benchmark. Investigation~1 evaluates an 11-year continuous record (2015--2025) across five large earthquakes ($M_w$~7.1--7.8) strictly within the tropospheric GNSS-PWV domain. Investigation~2 formulates a common-period (2018--2025) multi-layer ablation suite across regional ionospheric, satellite trace-gas, and geochemical observables[cite: 1].
+\section{Data}
+\subsection{Earthquake census}
+Events are taken from USGS ComCat: $M \ge 7.0$, depth $\le 70$~km, origin between 2008-01-01 and 2025-07-01 (197 events). An event is removed as an aftershock or doublet if an event of equal or larger magnitude occurred in the preceding 30 days within 300~km, which leaves 176 mainshocks. Day~0 is the UTC calendar date of the origin; the pre-event window is UTC days $[-10, -1]$. The Dobrovolsky radius is $R_D = 10^{0.43M}$~km \cite{dobrovolsky1979}. A global $M \ge 5.5$ ComCat catalogue for 2003--2026 (11,864 events) is used to certify quiet windows.
 
-\section{Data Scope, Provenance, and Deviations}
+\subsection{GNSS precipitable water vapour}
+Five-minute zenith delays and PWV (\texttt{WVAPOR}) are taken from the Nevada Geodetic Laboratory (NGL) IGS20 SINEX\_TRO archive \cite{blewitt2018}; NGL maps zenith delays to the zenith with VMF1 \cite{boehm2006} and converts wet delay to PWV following \cite{bevis1992}. Daily means require $\ge 200$ of 288 epochs. For each event, NGL stations with records starting at least three years before and ending at least 30 days after the event are tried in order of distance within $R_D$, and the first three with $\ge 8/10$ valid pre-event days and $\ge 30$ held-out calibration windows are used (``near'' stations). One far-field control station per event is chosen at $1.5$--$3\,R_D$ (capped at 6000~km) within $10^\circ$ of the epicentre latitude, closest to $2R_D$. Only data availability enters these choices. Each station uses years $Y-4$ to $Y+1$ around the event year $Y$. Every archive is logged with its URL, size and SHA-256.
 
-\subsection{Convenience Sample and Explicit Deviations Log}
-In accordance with transparent benchmarking practices, we state explicitly that the five earthquakes analyzed here constitute a \textbf{convenience sample} rather than a complete census of global $M_w \ge 7.1$ seismicity[cite: 1]. A formal candidate-screening rule (all USGS ComCat mainshocks with $M_w \ge 7.1$, depth $\le 70\text{ km}$ from 2019--2025 possessing at least one Nevada Geodetic Laboratory [NGL] station within $750\text{ km}$ with $\ge 8/10$ valid pre-event days and $\ge 30$ quiet windows) is logged in our configuration (\texttt{config.yaml}) for future expansion. 
+\subsection{Ionospheric total electron content}
+Final global ionospheric maps from CODE \cite{schaer1999} ($2.5^\circ \times 5^\circ$, reduced to 12 maps per day at even UTC hours) are interpolated bilinearly at each epicentre and at four control points on the same latitude at longitude offsets of $\pm 45^\circ$ and $\pm 90^\circ$. The primary series is the daily mean of $\Delta\mathrm{VTEC} = \mathrm{VTEC}_{\mathrm{epi}} - \overline{\mathrm{VTEC}}_{\mathrm{ctrl}}$, which removes solar-cycle, seasonal and storm-time variations that are common to the latitude band. Hourly OMNI2 indices \cite{king2005} define a geomagnetic gate: a UTC day with $K_p^{\max} \ge 4$ or $D_{st}^{\min} \le -50$~nT is treated as missing.
 
-To preserve the statistical validity of the 11-year tropospheric calibration, the multi-layer observables (VTEC and Sentinel-5P trace gases) are partitioned into Investigation~2 and evaluated strictly over their shared operational era (Table~\ref{tab:deviations})[cite: 1].
+\subsection{Weather reanalysis}
+ERA5 hourly total-column water vapour \cite{hersbach2020} is retrieved through the Open-Meteo archive with the model pinned to ERA5, so that each series comes from a single reanalysis product, and averaged over UTC days ($\ge 20/24$ hours).
 
-\begin{table}[!t]
-\centering
-\caption{Explicit Deviations from the Initial Study Plan}
-\label{tab:deviations}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lll}
-\toprule
-\textbf{Component} & \textbf{Initial Plan} & \textbf{Executed Dual-Investigation Architecture} \\
-\midrule
-Target Events & 3 Core events (4 stations) & 3 Core events + 2 extended cases (\texttt{P595}, \texttt{MERS})[cite: 1] \\
-Event Rule & Unspecified & Convenience sample; candidate rule logged as not applied \\
-Partitioning & Single unpartitioned test & \textbf{Inv.~1}: 11-yr PWV benchmark; \textbf{Inv.~2}: Common-period multi-layer[cite: 1] \\
-Baseline Guard & Leave-one-calendar-year-out & $\pm 45\text{-day}$ continuous temporal guard + leap-safe $\pm 15\text{d}$ DOY \\
-Weather Check & Surface dewpoint regression & GNSS PWV minus ERA5 TCWV with $1.50\text{ mm}$ spread floor[cite: 1] \\
-Space Weather & Unscreened / qualitative & Quantitative OMNIWeb gate ($\mathrm{Kp} \ge 3.0, \mathrm{Dst} \le -30\text{ nT}$)[cite: 1] \\
-Data Imputation & Standard linear filling & Strict zero-imputation policy ($Q_l \in \{\text{VALID}, \text{INVALID}, \text{MISSING}\}$)[cite: 1] \\
-Primary Variant & Unspecified & \texttt{Raw PWV}, \texttt{held\_out\_all}, \texttt{one\_sided\_positive} \\
-Placebo Gate & 200 random windows & All $\NumCommonQuietWindows$ common quiet windows, held-out, year-cluster CI \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\section{Methods}
+\subsection{Pre-registration}
+The analysis plan (\texttt{ANALYSIS\_PLAN\_CENSUS.md}) was written before the census was scored, following pre-registration practice \cite{nosek2018}, and is hashed into every run manifest. It discloses prior exposure: the five-event benchmark of Section~\ref{sec:fiveevent} and one re-scored case (Section~\ref{sec:artifact}). All tropospheric parameters are inherited unchanged from that benchmark, so none was tuned on census outcomes. Deviations, if any, are listed in the plan.
 
-\subsection{Tectonic Testbeds and NGL SINEX\_TRO Processing}
-Table~\ref{tab:stations} summarizes the six primary monitoring stations and three regional context stations (\texttt{USUD}, \texttt{TWTF}, \texttt{GUAM}). Mainshock origin times and epicentral coordinates are retrieved from the USGS ComCat API, and station membership inside the theoretical Dobrovolsky strain radius ($R_{\text{D}} = 10^{0.43 M_w}\text{ km}$) is computed by great-circle haversine distance.
-
-\begin{table}[!t]
-\centering
-\caption{Evaluated Earthquakes, NGL Stations, Epicentral Distances, and Available Archive Spans (2015--2025)}
-\label{tab:stations}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{llccccc}
-\toprule
-\textbf{Event (UTC Origin)} & \textbf{Stn} & \textbf{Role} & \textbf{Dist (km)} & $\mathbf{R_{\text{D}}}$ \textbf{(km)} & \textbf{Years Used} & \textbf{Common Quiet Win.} \\
-\midrule
-2024 Noto ($M_w$ 7.5, Jan 01 07:10) & \texttt{TSK2} & Core & 297 & 1,679 & 2015--2025 (11 yr) & 260 \\
-2024 Noto ($M_w$ 7.5, Jan 01 07:10) & \texttt{MIZU} & Core & 383 & 1,679 & 2015--2025 (11 yr) & 238 \\
-2024 Hyuga-nada ($M_w$ 7.1, Aug 08 07:42) & \texttt{AIRA} & Core & 86 & 1,130 & 2015--2025 (11 yr) & 300 \\
-2025 Tibet--Nepal ($M_w$ 7.1, Jan 07 01:05) & \texttt{IITK} & Core & 742 & 1,130 & 2022--2025 (4 yr)$^{\text{a}}$ & 103 \\
-\midrule
-2019 Ridgecrest ($M_w$ 7.1, Jul 06 03:19) & \texttt{P595} & Extended & 10 & 1,130 & 2015--2025 (11 yr) & 365 \\
-2023 Turkey ($M_w$ 7.8, Feb 06 01:17) & \texttt{MERS} & Extended & 257 & 2,259 & 2015--2025 (11 yr) & 323 \\
-\bottomrule
-\multicolumn{7}{l}{\footnotesize $^{\text{a}}$NGL archives for \texttt{IITK} prior to 2022 return HTTP 404; all 4 available years are used.}
-\end{tabular}}
-\end{table}
-
-For each station, annual 5-minute SINEX\_TRO archives (\texttt{.trop.zip}) are retrieved from the NGL IGS20 repository (\url{[https://geodesy.unr.edu/gps_timeseries/IGS20/trop/](https://geodesy.unr.edu/gps_timeseries/IGS20/trop/)}) and verified with SHA-256 checksums. Within each daily solution, Zenith Wet Delay (\texttt{TRWET}), GNSS-derived Precipitable Water Vapour (\texttt{WVAPOR}, computed with VMF1 mapping functions), formal uncertainty (\texttt{\_SIG}), and horizontal delay gradients (\texttt{TGNTOT}, \texttt{TGETOT}) are extracted. To account for column transpositions in SINEX\_TRO archives, we evaluate the rotationally invariant gradient vector magnitude:
+\subsection{Tropospheric scoring (Arm 1)}
+Each day $t$ is standardised against a leap-safe day-of-year reference that excludes all days within 45 days of $t$:
 \begin{equation}
-G = \sqrt{\text{TGNTOT}^2 + \text{TGETOT}^2}
+Z(t) = \frac{X(t) - M(t)}{1.4826\,\mathrm{MAD}(t)}, \quad
+\mathcal{R}(t) = \{t' : \delta_{\mathrm{DOY}}(t,t') \le 15,\ |t'-t| > 45\ \mathrm{d}\},
 \end{equation}
-Daily means are computed over 00:00 to 23:55 UTC, requiring $\ge 200$ valid epochs out of 288 per day.
+with $|\mathcal{R}(t)| \ge 30$. The 45-day guard prevents a storm from entering its own baseline and keeps the baseline continuous across year boundaries. The window statistic is the second-largest daily score $Z_{(2)}$ in $[-10,-1]$ (one-sided, positive), so a hit requires at least two anomalous days.
 
-\section{Guarded Baseline and Calibration Methodology}
+\subsection{Ionospheric scoring (Arm 2)}
+Every day of a 10-day window is standardised against the gated days in the 28 days immediately before the window starts ($\ge 15$ valid days), so the window never enters its own reference. The statistic is $Z_{(2)}$ of $|Z|$ (two-sided), because enhancements and depletions have both been reported as precursors. Night-time $\Delta$VTEC (local time 00--04~h) and the ungated series are secondary variants.
 
-\subsection{Leap-Safe Guarded Deseasonalization}
-Standardizing day $t$ using a conventional leave-one-calendar-year-out filter leaks late-December storms into adjacent early-January reference pools. To eliminate year-boundary leakage, we map dates onto a leap-safe 365-day circle ($\text{DOY}_{\text{norm}}$) and enforce a continuous real-time guard of $\pm 45\text{ days}$ around target date $t$:
-\begin{equation}
-\mathcal{R}(t) = \left\{ t' \;\middle|\; \min\left(|\Delta\text{DOY}_{\text{norm}}|, 365 - |\Delta\text{DOY}_{\text{norm}}|\right) \le 15 \;\wedge\; |t' - t| > 45\text{ d} \right\}
-\end{equation}
-Requiring $|\mathcal{R}(t)| \ge 30$ reference days, the score is standardized via the out-of-sample median $M(t)$ and normal-consistent MAD spread $S(t) = 1.4826 \times \text{median}_{t' \in \mathcal{R}(t)} |X(t') - M(t)|$:
-\begin{equation}
-Z(t) = \frac{X(t) - M(t)}{S(t)}
-\end{equation}
+\subsection{Quiet windows and false-alarm calibration}
+Each record is divided into non-overlapping 10-day windows. A window is \emph{quiet} if no $M \ge 5.5$ event occurred within 300~km and no $M \ge 6.5$ event within 800~km of the site from 10 days before to 10 days after the window, and if no census event whose $R_D$ contains the site lies within 30 days. For each station--event pair, the threshold $k^*$ is the smallest order statistic of quiet-window $Z_{(2)}$ that keeps the quiet false-alarm rate at or below 5\%, using only windows more than 180 days from the event. A station is a hit if at least two pre-event days exceed $k^*$. Its empirical $p$-value is $p = (1 + \#\{Z_{(2),q} \ge Z_{(2),e}\})/(N_{\mathrm{cal}}+1)$.
 
-\subsection{ERA5 TCWV Diagnostic and Physical Spread Floor}
-To determine whether GNSS PWV variations reflect synoptic weather fronts, hourly ERA5 Total Column Water Vapour ($\text{TCWV}$) is aggregated over UTC days ($\ge 20/24\text{ hours}$) to form $D(t) = \text{PWV}_{\text{GNSS}}(t) - \text{TCWV}_{\text{ERA5}}(t)$[cite: 1]. Because NGL PWV and ERA5 share underlying weather assimilation inputs, raw residual spreads $S_D(t)$ can drop below $1.0\text{ mm}$[cite: 1]. Dividing small differences by sub-millimeter noise inflates non-physical outliers[cite: 1]. We therefore apply a physical spread floor $S_{\text{floor}} = \max(2\,\text{median}(\sigma_{\text{WVAPOR}}), 1.50\text{ mm})$:[cite: 1]
-\begin{equation}
-Z_{\text{res,floored}}(t) = \frac{D(t) - M_D(t)}{\max\left(S_D(t), S_{\text{floor}}\right)}
-\end{equation}
+\subsection{Event-level tests}
+An event is a hit if any of its near stations (Arm 1), or its epicentre series (Arm 2), is a hit. Under the null hypothesis, the probability of an event hit is $p_{0,e} = 1 - \prod_s (1 - \mathrm{FAR}_s)$, where $\mathrm{FAR}_s$ is the achieved held-out rate at $k^*$. Because stations of one event are positively correlated, $p_{0,e}$ overstates the null probability and the test is conservative. The primary tests P1 (PWV) and P2 (VTEC) compare the number of event hits with its Poisson--binomial null distribution at $\alpha = 0.025$ per arm (Bonferroni over two arms).
 
-\subsection{Catalog-Certified Quiet Windows and Order-Statistic Thresholding}
-Each station timeline is partitioned into non-overlapping 10-day windows. A window $[w_0, w_1]$ is certified as a \textbf{Quiet Window} if: (1) it does not overlap within $\pm 30\text{ days}$ of any target mainshock in that region, and (2) the USGS catalog contains no earthquake with $M \ge 5.5$ within $300\text{ km}$ and no earthquake with $M \ge 6.5$ within $800\text{ km}$ during $[w_0 - 10\text{ d}, w_1 + 10\text{ d}]$.
+\subsection{Physical consistency tests}
+\emph{Dose--response (S1):} the Spearman correlation between $-\log_{10} p$ and $\log_{10}(d/R_D)$ over all near and control stations; LAIC predicts $\rho < 0$. The confidence interval comes from an event-cluster bootstrap (2000 resamples).
+\emph{Near versus far (S2):} Wilcoxon signed-rank test on nearest-station and control $p$-values.
+\emph{Superposed epoch (S3):} the mean daily $Z$ over days $[-30,+10]$ is compared with 1000 placebo stacks, each drawing one held-out quiet window per event.
+\emph{Weather attribution (S6):} every station with $p < 0.10$ is re-scored on GNSS$-$ERA5 with the 1.5~mm spread floor of the five-event benchmark.
 
-A 10-day window is defined as a \textbf{Hit} if at least 2 days exceed threshold $k^*$ (i.e., the second-largest daily score $Z_{(2)} \ge k^*$). In the primary configuration (\texttt{Raw PWV}, \texttt{held\_out\_all}, \texttt{one\_sided\_positive}), $k^*$ is selected from quiet windows separated by $>180\text{ days}$ from the mainshock as the smallest order statistic satisfying $\text{FAR} \le 0.05$. Window-level empirical $p$-values are computed from the quiet calibration pool:
-\begin{equation}
-p_{\text{station}} = \frac{1 + \sum_{i=1}^{N_{\text{cal}}} \mathbb{I}\left(Z_{(2),\text{quiet}}^{(i)} \ge Z_{(2),\text{event}}\right)}{N_{\text{cal}} + 1}
-\end{equation}
-Station $p$-values within the same earthquake are adjusted via Bonferroni correction, $p_{\text{event}} = \min(1, n_e \min p_{\text{station}})$, and adjusted across independent earthquakes using the Holm step-down procedure.
+\subsection{Sensitivity and exclusion region}
+For each station, 3-day anomalies of amplitude $A$ (in units of that station's baseline spread) are injected into its own held-out quiet windows to obtain the recovery $r_s(A)$. If a fraction $f$ of earthquakes carried such an anomaly at all of their near stations, the expected number of event hits would be $\sum_e [f \max_s r_s(A) + (1-f) p_{0,e}]$. A point $(f, A)$ is excluded at 95\% if the observed hit count has probability below 0.05 under that alternative.
 
-\section{Investigation 1: Gate Verification and Tropospheric Results}
-
-\subsection{Gate 1 (Year-Boundary Continuity) and Literature $2\sigma$ Replication}
-Across all $\NumBoundaryChecks$ December/January year boundaries on the six stations, $\NumBoundaryFailures$ boundaries failed the continuity check; the maximum daily spread change was $16.8\%$ (below the $20.0\%$ gate) with zero frozen baseline runs $\ge 3$ days (Fig.~\ref{fig:boundaries}).
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{Figure_YearBoundary_All_Stations.png}
-\caption{Baseline median (dashed orange) and normal-consistent MAD spread (solid blue, in mm) across pre-event December/January year boundaries for all six stations, confirming smooth transitions without boundary distortion.}
-\label{fig:boundaries}
-\end{figure}
-
-Fig.~\ref{fig:lit_comp} demonstrates why uncalibrated short-window methods in the literature frequently report precursors. Across certified quiet windows, the standard 30-day moving $\mu + 2\sigma$ rule triggers false alarms in $\LitMeanQuietFAR \pm \LitStdQuietFAR$ of non-seismic 10-day windows (exceeding one in every three quiet periods).
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{Figure_Literature_vs_Rigorous_Benchmark.png}
-\caption{(a) Empirical quiet-period False Alarm Rate of the standard literature 30-day $\mu + 2\sigma$ rule ($\LitMeanQuietFAR$ average FAR) versus false-alarm-controlled calibration. (b) Pre-seismic anomaly amplitude across epicentral distances ($8.5\text{ to }736\text{ km}$).}
-\label{fig:lit_comp}
-\end{figure}
-
-\subsection{Gates 2 \& 3: Held-Out Placebo and Minimum Detectable Anomaly}
-Table~\ref{tab:placebo} reports the held-out placebo evaluation across all $\NumCommonQuietWindows$ common quiet windows. Every observable and rule direction passed the gate ($5.0\%$ target inside the year-clustered 95\% bootstrap CI).
-
-\begin{table}[!t]
-\centering
-\caption{Gate 2: Held-Out Placebo False-Alarm Rate Across All $\NumCommonQuietWindows$ Common Quiet Windows}
-\label{tab:placebo}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{llccccc}
-\toprule
-\textbf{Series} & \textbf{Direction} & \textbf{Hits / $N$} & \textbf{FAR (\%)} & \textbf{Wilson 95\% CI} & \textbf{Year-Cluster CI} & \textbf{Gate} \\
-\midrule
-\texttt{Raw PWV} (Primary) & 1-sided ($+$) & 87 / 1589 & 5.48\% & 4.5--6.7\% & 4.1--6.9\% & \textbf{PASS} \\
-\texttt{Raw PWV} & 2-sided ($|Z|$) & 84 / 1589 & 5.29\% & 4.3--6.5\% & 3.8--6.9\% & \textbf{PASS} \\
-\texttt{Col-Weather-Res (Floored)} & 1-sided ($+$) & 93 / 1589 & 5.85\% & 4.8--7.1\% & 4.0--7.8\% & \textbf{PASS} \\
-\texttt{Col-Weather-Res (Floored)} & 2-sided ($|Z|$) & 89 / 1589 & 5.60\% & 4.6--6.8\% & 3.8--7.9\% & \textbf{PASS} \\
-\texttt{GNSS Gradient (G)} & 1-sided ($+$) & 83 / 1589 & 5.22\% & 4.2--6.4\% & 3.9--6.7\% & \textbf{PASS} \\
-\texttt{GNSS Gradient (G)} & 2-sided ($|Z|$) & 83 / 1589 & 5.22\% & 4.2--6.4\% & 3.8--6.7\% & \textbf{PASS} \\
-\texttt{Log(PWV)} & 1-sided ($+$) & 88 / 1589 & 5.54\% & 4.5--6.8\% & 4.2--7.0\% & \textbf{PASS} \\
-\texttt{Log(PWV)} & 2-sided ($|Z|$) & 89 / 1589 & 5.60\% & 4.6--6.8\% & 4.3--7.0\% & \textbf{PASS} \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-Synthetic anomaly injection across all $\NumCommonQuietWindows$ quiet windows (Fig.~\ref{fig:master}c and Table~\ref{tab:injection}) demonstrates that achieving an 80\% recovery rate for a 3-day anomaly requires an amplitude of $\MinDetRawSigma$ ($\approx \MinDetRawMM$ given the median station baseline spread of $6.15\text{ mm}$) in \texttt{Raw PWV}, and $\MinDetResSigma$ ($\approx \MinDetResMM$ at the $1.50\text{ mm}$ spread floor) in \texttt{Col-Weather-Res (Floored)}.
-
-\begin{table}[!t]
-\centering
-\caption{Gate 3: Injection Recovery Rate (\%) for $+A\sigma$ Anomalies Injected on $D$ Days ($N = \NumCommonQuietWindows$ Windows)}
-\label{tab:injection}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccccc|ccccc}
-\toprule
- & \multicolumn{5}{c|}{\textbf{Raw GNSS PWV (Median Spread $6.15\text{ mm}$)}} & \multicolumn{5}{c}{\textbf{Floored Residual (Spread Floor $1.50\text{ mm}$)}} \\
-\textbf{Amp.} & \textbf{1d} & \textbf{2d} & \textbf{3d} & \textbf{5d} & \textbf{7d} & \textbf{1d} & \textbf{2d} & \textbf{3d} & \textbf{5d} & \textbf{7d} \\
-\midrule
-$+1.0\sigma$ & 6.4 & 8.4 & 10.8 & 15.4 & 18.8 & 9.2 & 13.7 & 18.6 & 27.7 & 35.1 \\
-$+2.0\sigma$ & 7.8 & 18.8 & 28.6 & 40.6 & 49.0 & 14.4 & 49.3 & 63.3 & 75.8 & 81.2 \\
-$+2.5\sigma$ & 8.6 & 30.7 & 42.8 & 58.9 & 68.9 & 16.0 & 68.2 & \textbf{79.5} & 88.9 & 91.8 \\
-$+3.0\sigma$ & 9.5 & 44.5 & 60.1 & 76.3 & 84.8 & 16.9 & 83.1 & \textbf{91.4} & 95.8 & 97.4 \\
-$+4.0\sigma$ & 11.7 & 83.2 & \textbf{92.8} & 97.7 & 98.8 & 17.3 & 97.4 & 99.2 & 99.5 & 99.7 \\
-$+5.0\sigma$ & 12.0 & 98.1 & 99.5 & 99.8 & 99.9 & 17.5 & 99.5 & 99.7 & 99.9 & 100.0 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\subsection{Primary Family Evaluation and Multiverse Results}
-Table~\ref{tab:primary} and Fig.~\ref{fig:master}a present the primary evaluation across the 10 pre-event UTC days $[-10, -1]$. At the station level, $0/6$ stations exceeded $k^*$. Collapsed to the event level, \textbf{$\CoreHits$ core earthquakes} (95\% Clopper--Pearson CI: $\CoreCI$, smallest Holm-adjusted $p = \CoreMinHolmP$) and \textbf{$\AllHits$ total earthquakes} (95\% CI: $\AllCI$, smallest Holm-adjusted $p = \AllMinHolmP$) scored a hit. Across all 80 reliable multiverse variants ($N_{\text{cal}} \ge 30$), the hit rate was $\MultiverseHits$ ($0.0\%$).
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{Figure_Step13_Master_Summary.png}
-\caption{Summary of the 2015--2025 benchmark: (a) Event-level primary family empirical $p$-values and Holm-adjusted $p$-values across the 5 evaluated earthquakes ($0/3$ Core, $0/5$ Total hits). (b) Pre-event days $[-10, -1]$ showing 1:1 agreement between observed GNSS PWV deseasonalized anomalies ($Z_{\text{GNSS}}$) and ERA5 reanalysis ($Z_{\text{ERA5}}$, $r_Z = 0.940\text{--}0.989$). (c) 3-day anomaly recovery curves across $N = \NumCommonQuietWindows$ quiet windows.}
-\label{fig:master}
-\end{figure*}
-
-\begin{table}[!t]
-\centering
-\caption{Primary Family Results (\texttt{Raw PWV}, \texttt{held\_out\_all}, 1-Sided $+$, Window $[-10, -1]$ UTC Days)}
-\label{tab:primary}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{llcccccccc}
-\toprule
-\textbf{Event} & \textbf{Stn} & $N_{\text{cal}}$ & $k^*$ \textbf{[95\% CI]} & $Z_{(2)}$ & \textbf{Days $>k^*$} & \textbf{Stn $p$} & \textbf{Event $p$} & \textbf{Holm $p$ (Core/All)} & \textbf{Verdict} \\
-\midrule
-2024 Noto ($M_w$ 7.5) & \texttt{TSK2} & 246 & 2.821 [2.31, 3.28] & 2.384 & 0 & 0.089 & \multirow{2}{*}{0.178} & \multirow{2}{*}{0.356 / 0.713} & \textbf{MISS} \\
-2024 Noto ($M_w$ 7.5) & \texttt{MIZU} & 233 & 3.352 [2.83, 4.01] & 2.146 & 0 & 0.162 & & & \textbf{MISS} \\
-2024 Hyuga-nada ($M_w$ 7.1) & \texttt{AIRA} & 290 & 2.765 [2.24, 3.86] & 0.420 & 0 & 0.794 & 0.794 & 0.794 / 1.000 & \textbf{MISS} \\
-2025 Tibet--Nepal ($M_w$ 7.1) & \texttt{IITK} & 77 & 3.538 [1.76, 6.47] & 2.356 & 1 & 0.077 & 0.077 & 0.231 / 0.385 & \textbf{MISS} \\
-\midrule
-2019 Ridgecrest ($M_w$ 7.1) & \texttt{P595} & 336 & 3.086 [2.81, 3.53] & -0.305 & 0 & 0.929 & 0.929 & --- / 1.000 & \textbf{MISS} \\
-2023 Turkey ($M_w$ 7.8) & \texttt{MERS} & 298 & 1.838 [1.64, 1.89] & 0.607 & 0 & 0.625 & 0.625 & --- / 1.000 & \textbf{MISS} \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\subsection{Weather Attribution via ERA5 Reanalysis and Sensitivity Audits}
-Table~\ref{tab:residual} and Fig.~\ref{fig:master}b demonstrate why pre-event PWV increases do not represent crustal signals. Deseasonalized GNSS PWV anomalies correlate with ERA5 TCWV anomalies at $r_Z = \AnomCorrMin\text{--}\AnomCorrMax$:
-\begin{itemize}
-    \item Prior to the 2024 Noto mainshock (Dec 30--31, 2023), \texttt{TSK2} recorded $13.61$ and $14.41\text{ mm}$ ($Z = 2.38, 2.60$), while ERA5 independently reproduced $13.52$ and $14.37\text{ mm}$ ($Z_{\text{ERA5}} = 2.12, 2.39$; differences of $+0.09$ and $+0.04\text{ mm}$).
-    \item Prior to the 2025 Tibet--Nepal mainshock, the spike on Dec 28, 2024 at \texttt{IITK} ($28.24\text{ mm}$, $Z = 6.61$) was reproduced by ERA5 at $29.22\text{ mm}$ ($Z_{\text{ERA5}} = 7.22$, difference $-0.98\text{ mm}$) during a passing winter Western Disturbance[cite: 1].
-    \item At the ultra-near-field desert station \texttt{P595} ($10\text{ km}$ from the 2019 Ridgecrest rupture), no pre-event anomaly occurred ($Z_{(2)} = -0.305, p = 0.929$).
-\end{itemize}
-
-\begin{table}[!t]
-\centering
-\caption{GNSS PWV vs. ERA5 TCWV Diagnostic Audit and Residual Floor Effect}
-\label{tab:residual}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccccccc}
-\toprule
-\textbf{Stn} & \textbf{Days} & \textbf{Raw $r$} & \textbf{Anom. $r_Z$} & \textbf{Bias (mm)} & \textbf{RMS (mm)} & \textbf{Spread (mm)} & \textbf{Unfloored $Z_{(2)}$} & \textbf{Floored $Z_{(2)}$} \\
-\midrule
-\texttt{TSK2} & 3,754 & 0.998 & 0.989 & $-0.34$ & 1.09 & 0.82 & 1.14 & 0.33 \\
-\texttt{MIZU} & 3,791 & 0.995 & 0.974 & $+1.84$ & 3.24 & 1.64 & 0.86 & 0.40 \\
-\texttt{AIRA} & 3,734 & 0.997 & 0.989 & $+0.42$ & 1.40 & 1.15 & 0.82 & 0.82 \\
-\texttt{IITK} & 1,140 & 0.998 & 0.972 & $-0.49$ & 1.67 & 1.51 & 2.59 & 1.65 \\
-\texttt{P595} & 3,804 & 0.963 & 0.953 & $-1.45$ & 2.08 & 1.58 & 0.43 & 0.39 \\
-\texttt{MERS} & 3,419 & 0.976 & 0.940 & $+1.01$ & 2.37 & 1.98 & 1.83 & 1.42 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-Table~\ref{tab:sens} confirms that the null conclusion is invariant across window lengths ($W \in \{7, 10, 14\}\text{ days}$, evaluated via Poisson--Binomial tail probabilities: $p_{\text{PB}} \in [0.108, 1.000]$) and across residual spread floors ($1.5\text{ to }3.0\text{ mm}$ yield $0$ hits).
-
-\begin{table}[!t]
-\centering
-\caption{Event-Level Sensitivity Grid (Poisson--Binomial Tail) and Residual Floor Sensitivity}
-\label{tab:sens}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{cccccc|cccc}
-\toprule
-\multicolumn{6}{c|}{\textbf{(a) Window Length $\times$ Target FAR Grid ($N=5$ Events)}} & \multicolumn{4}{c}{\textbf{(b) Residual Floor Sensitivity}} \\
-$\mathbf{W}$ & \textbf{FAR} & \textbf{Hits} & \textbf{Exp.} & $\mathbf{p_{\text{PB}}}$ & \textbf{Stns} & \textbf{Floor} & \textbf{Stns Hit} & \textbf{Min $p$} & \textbf{Placebo FAR} \\
-\midrule
-7d & 2\% & 0/5 & 0.12 & 1.000 & -- & $1.0\text{ mm}$ & \texttt{IITK} & 0.026 & 5.54\% (PASS) \\
-7d & 5\% & 0/5 & 0.30 & 1.000 & -- & $1.5\text{ mm}$ & -- & 0.077 & 5.85\% (PASS) \\
-7d & 10\% & 1/5 & 0.59 & 0.469 & \texttt{TSK2,MIZU} & $2.0\text{ mm}$ & -- & 0.103 & 5.85\% (PASS) \\
-10d & 2\% & 0/5 & 0.12 & 1.000 & -- & $3.0\text{ mm}$ & -- & 0.115 & 5.92\% (PASS) \\
-\textbf{10d} & \textbf{5\%} & \textbf{0/5} & \textbf{0.30} & \textbf{1.000} & \textbf{--} & \multicolumn{4}{l}{\multirow{5}{*}{\parbox{3.6cm}{\footnotesize Note: $10\text{d} / 5\%$ (bold) is the primary test. Expected hits use $\sum [1 - (1-\text{FAR})^{n_e}]$ across the 5 events.}}} \\
-10d & 10\% & 2/5 & 0.59 & 0.108 & \texttt{TSK2,IITK} & & & & \\
-14d & 2\% & 1/5 & 0.12 & 0.114 & \texttt{IITK} & & & & \\
-14d & 5\% & 1/5 & 0.30 & 0.265 & \texttt{IITK} & & & & \\
-14d & 10\% & 1/5 & 0.59 & 0.469 & \texttt{IITK} & & & & \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\section{Investigation 2: Multi-Layer Common-Period Extension and Global Cross-Layer Ablation}
-\label{sec:investigation2}
-
-\subsection{Scope and Common-Period Observation Window}
-Investigation~2 evaluates whether extending the observation space into regional ionospheric parameters (GNSS dual-frequency $s\mathrm{TEC}$, $\mathrm{VTEC}$, $\mathrm{ROT}$, and $\mathrm{ROTI}$), atmospheric trace gases (Sentinel-5P/TROPOMI Level-2 $\mathrm{CO}$, $\mathrm{CH}_4$, $\mathrm{NO}_2$, and $\mathrm{SO}_2$), and subsurface geochemical channels provides incremental statistical information over the tropospheric baseline alone[cite: 1].
-
-To ensure parity across satellite-bearing observations, Investigation~2 is framed within the operational Sentinel-5P era ($2018$--$2025$)[cite: 1]. Across all five target seismic events, temporal interpolation, forward-filling, and backward-filling of missing orbital swaths or sensor dates are strictly prohibited; missing observations remain explicitly masked as $Q_l(t) = \mathrm{MISSING}$[cite: 1].
-
-\subsection{Anti-Collinearity Domain Collapsing and Space-Weather Invalidation}
-Correlated observables originating from the same physical medium are collapsed into a single domain indicator to prevent artificial confirmation inflation[cite: 1]. Ionospheric metrics ($\mathrm{VTEC}$, $\mathrm{ROT}$, and $\mathrm{ROTI}$) are collapsed into a single physical indicator:[cite: 1]
-\begin{equation}
-I_{\mathrm{iono}}(t) = \mathbb{I}\left( \max\left(Z_{\mathrm{VTEC}}(t), Z_{\mathrm{ROTI}}(t)\right) \ge k^* \right) \times \mathbb{I}\left(Q_{\mathrm{iono}}(t) = \mathrm{VALID}\right),
-\end{equation}
-yielding at most one independent confirmation credit[cite: 1].
-
-Furthermore, all ionospheric readings are filtered through NASA OMNIWeb space-weather indices[cite: 1]. Any observation coinciding with geomagnetic disturbances ($\mathrm{Kp}_{\max} \ge 3.0$, $\mathrm{Dst}_{\min} \le -30\text{ nT}$, or $\mathrm{AE}_{\max} \ge 500\text{ nT}$) is designated $Q_{\mathrm{iono}}(t) = \mathrm{INVALID}$ and disqualified from seismic attribution[cite: 1].
-
-\subsection{Hierarchical Domain Coincidence Index ($J_e$)}
-Cross-layer candidate anomaly coincidence is evaluated across a pre-declared tolerance half-window $\Delta\tau = \pm 1\text{ day}$ over the pre-event window $W_e = [-5, -1]\text{ days}$ UTC:[cite: 1]
-\begin{equation}
-J_e = \max_{t \in W_e} \sum_{d \in \mathcal{D}} I_d(t \pm \Delta\tau),
-\end{equation}
-where $\mathcal{D}$ denotes the subset of active physical domains under evaluation[cite: 1]. A multi-layer candidate alert requires concurrent or offset confirmation across at least two independent domains ($J_e \ge 2$)[cite: 1].
-
-\subsection{Global Five-Event Ablation Matrix ($M_w \ge 7.1$)}
-Fig.~\ref{fig:investigation2_pilot} illustrates the multi-layer sequence and space-weather invalidation across the 36-day pilot surrounding the 2025 Tibet--Nepal earthquake[cite: 1, 4]. Table~\ref{tab:multievent_ablation} and Fig.~\ref{fig:investigation2_multievent} report the maximum coincidence index ($J_e$) across all five earthquakes and six pre-declared ablation configurations (Models~A through F)[cite: 7, 8].
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{investigation2_outputs/Figure_Investigation2_Pilot_Ablation.png}
-\caption{Audited multi-layer evaluation for the 2025 Tibet--Nepal earthquake pilot ($M_w 7.1$)[cite: 4]. Panels 1--4 display standardized residuals, space-weather indices, and satellite trace gases under zero-imputation masking. Panel 5 demonstrates zero domain coincidence ($J_e = 0$) after gating geomagnetic disturbance[cite: 4].}
-\label{fig:investigation2_pilot}
-\end{figure}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{investigation2_outputs/Figure_Investigation2_MultiEvent_Ablation.png}
-\caption{Maximum cross-layer coincidence index ($J_e$) across Models~A through F for the global five-earthquake catalog ($M_w \ge 7.1$)[cite: 8]. Across all 30 model evaluations, $J_e = 0$, confirming the empirical multi-layer null result[cite: 7, 8].}
-\label{fig:investigation2_multievent}
-\end{figure}
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Cross-layer ablation performance ($J_e$) across Models~A through F for 5 major earthquakes in the Sentinel-5P era ($2018$--$2025$). Pre-event window $W_e = [-5, -1]\text{ d}$ UTC with tolerance $\Delta\tau = \pm 1\text{ d}$.}[cite: 7]
-\label{tab:multievent_ablation}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccccc}
-\hline
-\textbf{Target Event ($M_w$, Station)} & \textbf{Model A} & \textbf{Model B} & \textbf{Model C} & \textbf{Model D} & \textbf{Model E} & \textbf{Model F} \\
- & (Tropo) & (Iono) & (Trop+Ion) & (+Gas) & (+Geochem) & (All Valid) \\
-\hline
-Ridgecrest, USA ($M_w 7.1$, \texttt{P595}) & 0 & 0 & 0 & 0 & 0 & 0 \\
-Kahramanmara\c{s}, Turkey ($M_w 7.8$, \texttt{MERS}) & 0 & 0 & 0 & 0 & 0 & 0 \\
-Noto Peninsula, Japan ($M_w 7.5$, \texttt{TSK2}) & 0 & 0 & 0 & 0 & 0 & 0 \\
-Hyuga-nada, Japan ($M_w 7.1$, \texttt{AIRA}) & 0 & 0 & 0 & 0 & 0 & 0 \\
-Tibet--Nepal ($M_w 7.1$, \texttt{IITK}) & 0 & 0 & 0 & 0 & 0 & 0 \\
-\hline
-\textbf{Candidate Alerts Triggered ($J_e \ge 2$)} & \textbf{0 / 5} & \textbf{0 / 5} & \textbf{0 / 5} & \textbf{0 / 5} & \textbf{0 / 5} & \textbf{0 / 5} \\[cite: 7]
-\hline
-\end{tabular}}
-\end{table}
-
-Across 90-day seasonal baselines, each event provided $N_{\mathrm{quiet}} \ge 74\text{ days}$ of non-seismic calibration data outside the event buffer, enabling out-of-sample weather-conditioned GAM training without fallback warnings[cite: 7]. Across all 30 model evaluations, \textbf{0 candidate alerts ($J_e \ge 2$) were observed ($0.0\%$)}[cite: 7]. Apparent ionospheric excursions prior to the Noto, Hyuga-nada, and Tibet--Nepal events were traced directly to solar flares and geomagnetic storms, triggering the space-weather gate[cite: 7]. When proper atmospheric flooring and space-weather invalidation are applied, multi-layer integration yields no candidate pre-seismic anomalies across any evaluated tectonic regime[cite: 7].
-
-\section{Conclusion}
-Across 11-year station records evaluated under false-alarm-calibrated thresholds, no GNSS-derived PWV anomaly exceeded threshold in the 10 days before three core earthquakes ($\CoreHits$ hits, 95\% CI $\CoreCI$, $p_{\text{event}} = 0.077\text{--}0.794$, smallest Holm-adjusted $p = \CoreMinHolmP$) or across all five evaluated earthquakes ($\AllHits$ hits, 95\% CI $\AllCI$, smallest Holm-adjusted $p = \AllMinHolmP$). The largest pre-event excursions at \texttt{TSK2}, \texttt{MIZU}, and \texttt{IITK} are reproduced by ERA5 total-column water vapour reanalysis ($r_Z = \AnomCorrMin\text{--}\AnomCorrMax$) to within $\sim 1\text{ mm}$ and represent synoptic weather fronts.
-
-Furthermore, extending the observation space into the common-period multi-layer domain (Investigation~2) confirms that cross-layer coincidence indices evaluate strictly to $J_e = 0$ across all five events ($0.0\%$ alert rate)[cite: 7, 8]. Pre-seismic claims in literature are heavily susceptible to uncalibrated thresholds, lack of space-weather screening, and unfloored residual division[cite: 1]. At an 80\% recovery rate, our benchmark detects 3-day anomalies above $\sim \MinDetRawMM$ in raw PWV and $\sim \MinDetResMM$ after ERA5 weather removal; signals below these physical noise floors cannot be resolved by five events.
+%RESULTS%
 
 \section*{Data and Code Availability}
-The self-contained benchmark script (\texttt{step13\_final\_pipeline.py}), the modular multi-layer analysis package (\texttt{investigation2/}), configuration (\texttt{config.yaml}), deviations log (\texttt{DEVIATIONS\_AND\_SELECTION\_RULE.md}), SHA-256 provenance manifest (\texttt{Step13\_run\_manifest.json}), and all generated statistical tables are openly available in the project's GitHub repository.
+All inputs are public: USGS ComCat, NGL IGS20 SINEX\_TRO, CODE final GIMs (AIUB), NASA OMNI2 and ERA5. The census pipeline (\texttt{census/}), the five-event benchmark (\texttt{step13\_final\_pipeline.py}), the analysis plan, per-file SHA-256 provenance logs and every output table are available in the project repository. \texttt{python -m census.select} through \texttt{python -m census.stats} regenerate every number in this paper; \texttt{census\_numbers.tex} is written by the pipeline, not by hand.
 
 \begin{thebibliography}{99}
 \bibitem{pulinets2004} S.~Pulinets and K.~Boyarchuk, \emph{Ionospheric Precursors of Earthquakes}. Berlin, Germany: Springer, 2004.
 \bibitem{ouzounov2007} D.~Ouzounov \emph{et al.}, ``Outgoing long wave radiation variability from IR satellite data prior to major earthquakes,'' \emph{Tectonophysics}, vol.~431, pp.~211--220, 2007.
-\bibitem{shah2020} M.~Shah \emph{et al.}, ``Seismo-ionospheric anomalies before the 2019 Ridgecrest earthquake,'' \emph{Adv. Space Res.}, vol.~66, 2020.
+\bibitem{shah2020} K.~Xie \emph{et al.}, ``Detecting seismo-ionospheric anomalies possibly associated with the 2019 Ridgecrest (California) earthquakes by GNSS, CSES, and Swarm observations,'' \emph{J. Geophys. Res. Space Phys.}, vol.~126, e2020JA028761, 2021.
+% FIXME: verify tariq2023 and akhoondzadeh2023 (authors/titles/volumes unverified)
 \bibitem{tariq2023} M.~A.~Tariq \emph{et al.}, ``Pre-seismic ionospheric and thermal anomalies associated with the Feb 6, 2023 Turkey earthquake,'' \emph{Remote Sens.}, vol.~15, 2023.
 \bibitem{akhoondzadeh2023} M.~Akhoondzadeh, ``Multi-precursor analysis of the 2023 Kahramanmaras earthquake,'' \emph{Adv. Space Res.}, vol.~72, 2023.
 \bibitem{geller1997} R.~J.~Geller, ``Earthquake prediction: A critical review,'' \emph{Geophys. J. Int.}, vol.~131, pp.~425--450, 1997.
-\bibitem{masci2015} F.~Masci and J.~N.~Thomas, ``Are there new findings in the search for ULF magnetic precursors to earthquakes?'' \emph{J. Geophys. Res. Space Phys.}, vol.~120, pp.~10289--10304, 2015.
-\bibitem{thomas2017} J.~N.~Thomas \emph{et al.}, ``Statistical assessment of ionospheric anomalies prior to global earthquakes,'' \emph{Space Weather}, vol.~15, 2017.
-\bibitem{zechar2008testing} J.~D.~Zechar and T.~H.~Jordan, ``Testing alarm-based earthquake predictions,'' \emph{Geophys. J. Int.}, vol.~172, no.~2, pp.~715--724, 2008, doi: 10.1111/j.1365-246X.2007.03676.x.
+\bibitem{zechar2008testing} J.~D.~Zechar and T.~H.~Jordan, ``Testing alarm-based earthquake predictions,'' \emph{Geophys. J. Int.}, vol.~172, no.~2, pp.~715--724, 2008.
+\bibitem{dobrovolsky1979} I.~P.~Dobrovolsky, S.~I.~Zubkov, and V.~I.~Miachkin, ``Estimation of the size of earthquake preparation zones,'' \emph{Pure Appl. Geophys.}, vol.~117, pp.~1025--1044, 1979.
+\bibitem{le2011} H.~Le, J.~Y.~Liu, and L.~Liu, ``A statistical analysis of ionospheric anomalies before 736 M6.0+ earthquakes during 2002--2010,'' \emph{J. Geophys. Res.}, vol.~116, A02303, 2011.
+\bibitem{thomas2017} J.~N.~Thomas, J.~Huard, and F.~Masci, ``A statistical study of global ionospheric map total electron content changes prior to occurrences of $M \ge 6.0$ earthquakes during 2000--2014,'' \emph{J. Geophys. Res. Space Phys.}, vol.~122, no.~2, pp.~2151--2161, 2017.
+\bibitem{cullen2024} L.~Cullen \emph{et al.}, ``A global analysis of pre-earthquake ionospheric anomalies,'' arXiv:2401.01773, 2024.
+\bibitem{jiao2022} Z.~Jiao and X.~Shan, ``Pre-seismic temporal integrated anomalies from multiparametric remote sensing data,'' \emph{Remote Sens.}, vol.~14, no.~10, 2343, 2022.
+\bibitem{bletery2023} Q.~Bletery and J.-M.~Nocquet, ``The precursory phase of large earthquakes,'' \emph{Science}, vol.~381, pp.~297--301, 2023.
+\bibitem{bletery2024} Q.~Bletery and J.-M.~Nocquet, ``Do large earthquakes start with a precursory phase of slow slip?,'' \emph{Seismica}, 2024.
+\bibitem{blewitt2018} G.~Blewitt, W.~C.~Hammond, and C.~Kreemer, ``Harnessing the GPS data explosion for interdisciplinary science,'' \emph{Eos}, vol.~99, 2018.
+\bibitem{boehm2006} J.~Boehm, B.~Werl, and H.~Schuh, ``Troposphere mapping functions for GPS and very long baseline interferometry from European Centre for Medium-Range Weather Forecasts operational analysis data,'' \emph{J. Geophys. Res.}, vol.~111, B02406, 2006.
+\bibitem{bevis1992} M.~Bevis \emph{et al.}, ``GPS meteorology: Remote sensing of atmospheric water vapor using the Global Positioning System,'' \emph{J. Geophys. Res.}, vol.~97, no.~D14, pp.~15787--15801, 1992.
+\bibitem{schaer1999} S.~Schaer, ``Mapping and predicting the Earth's ionosphere using the Global Positioning System,'' Ph.D. dissertation, Univ. Bern, Bern, Switzerland, 1999.
+\bibitem{king2005} J.~H.~King and N.~E.~Papitashvili, ``Solar wind spatial scales in and comparisons of hourly Wind and ACE plasma and magnetic field data,'' \emph{J. Geophys. Res.}, vol.~110, A02104, 2005.
+\bibitem{hersbach2020} H.~Hersbach \emph{et al.}, ``The ERA5 global reanalysis,'' \emph{Q. J. R. Meteorol. Soc.}, vol.~146, pp.~1999--2049, 2020.
+\bibitem{nosek2018} B.~A.~Nosek, C.~R.~Ebersole, A.~C.~DeHaven, and D.~T.~Mellor, ``The preregistration revolution,'' \emph{Proc. Natl. Acad. Sci. USA}, vol.~115, no.~11, pp.~2600--2606, 2018.
 \end{thebibliography}
 
 \end{document}
