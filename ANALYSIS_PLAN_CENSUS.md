@@ -117,3 +117,29 @@ placebo-epicentre check (same dates, longitude shifted by +120 / 180 / -120 deg)
 - Interpretation: replication = R1 significant AND real-epicentre hit rate above every placebo shift.
   A non-replication is reported as such; magnitude-dependence (smaller R_D) is stated as a caveat, not
   used to rescue the hypothesis.
+
+## 10. Addendum B: hours-before-rupture test (final 24 h)
+Written after the daily census and Addendum A were scored and BEFORE any sub-daily value was computed.
+Motivation: daily means cannot see hour-scale effects. CODE GIMs (2-hourly maps as stored) and NGL
+5-minute PWV allow a test of the final 24 h before origin. Effects on minute scales (e.g. tens of minutes
+before Tohoku) need 30-s receiver TEC and are out of scope.
+
+- Window: the 24 h before the origin time t_o. Ionosphere: the 12 stored map epochs (00, 02, ..., 22 UTC)
+  with t_o - 24 h <= epoch < t_o. PWV: the 24 whole UTC hours ending at or before t_o, hourly means of
+  5-minute PWV (>= 9 of 12 epochs per hour).
+- Reference (per epoch / hour): the same UTC epoch / hour on the 15 preceding days (median and 1.4826 MAD,
+  >= 10 valid). Ionosphere uses days not flagged by the OMNI gate.
+- Statistic: second-largest score over the window, |Z| for dVTEC (two-sided), +Z for PWV (one-sided);
+  >= 10/12 epochs (ionosphere) or >= 20/24 hours (PWV) valid.
+- Quiet windows: 24-h windows ending at the same UTC time of day as t_o, on every day of the station or
+  epicentre record that is catalogue-quiet (Section 2 rule, distances from the site), more than 180 d from
+  t_o, and (ionosphere) not touching a gated day. Records: ionosphere Y-4 .. Y+1; PWV Y-1 .. Y (re-fetched).
+- Sites: Arm 1 = nearest accepted near station of each census event; Arm 2 = every census epicentre whose
+  pre-event window passes the gate (primary) and all epicentres ungated (secondary). dVTEC as Section 3.
+- Calibration: k* = 5 % order statistic of held-out quiet windows; hit = >= 2 epochs/hours beyond k*;
+  null hit probability (m+1)/(n+1) (Deviation D1 applied from the start); empirical p as Section 2.
+- H1 (PWV) and H2 (dVTEC, gated): event hits vs Poisson-binomial null, one-sided, alpha = 0.025 each.
+- Secondary: superposed-epoch mean Z over the final 48 h with 95 % placebo band (1000 stacks drawing one
+  quiet window per site); ungated dVTEC.
+- Decision rule: evidence only if H1 or H2 is significant AND the corresponding stack leaves its band in
+  the final 24 h. Otherwise report upper bounds.
