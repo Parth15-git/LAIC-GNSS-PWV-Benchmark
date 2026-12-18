@@ -11,7 +11,7 @@
 
 \begin{document}
 
-\title{%TITLE%}
+\title{A Pre-Registered Global Census Finds No Water-Vapour or Ionospheric Precursors Before Large Earthquakes}
 
 \author{Parth~Jichkar%
 \thanks{P.~Jichkar is with the Department of Electronics and Communication Engineering and the COSMOS Astronomy and Ground Station Club, MIT World Peace University, Pune 411038, Maharashtra, India (e-mail: parth.jichkar@mitwpu.edu.in).}}
@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-%ABSTRACT%
+Reports of tropospheric water-vapour and ionospheric anomalies before large earthquakes rest mostly on single-event studies with uncalibrated $\mu \pm 2\sigma$ thresholds. We test these claims on a complete, rule-based census of declustered shallow $M \ge 7.0$ earthquakes from 2008 to mid-2025 under a pre-registered analysis. GNSS precipitable water vapour (PWV) from \CenPairsPWV{} Nevada Geodetic Laboratory station--event pairs (\CenNevPWV{} events) and CODE global-ionospheric-map VTEC at the epicentre, differenced against same-latitude controls (\CenNevIono{} geomagnetically gated events; \UngN{} ungated), are scored against false-alarm thresholds locked on held-out, seismically quiet windows at each site. \CenHitsPWV{} of \CenNevPWV{} events were PWV hits against \CenExpPWV{} expected ($p = \CenPPWV$) and \CenHitsIono{} of \CenNevIono{} were VTEC hits against \CenExpIono{} ($p = \CenPIono$). Far-field control stations at 1.5--3 Dobrovolsky radii were hits as often as near stations (\CtrlRate{} vs.\ \NearRate), the dose--response correlation with distance was $\rho = \CenRho$ [\CenRhoLo, \CenRhoHi], and all but \EraResid{} of \EraRaw{} raw PWV hits among candidates vanished after removing ERA5 water vapour. A nominal night-time VTEC excess ($p = \NightP$) did not appear at placebo epicentres and did not replicate on \RepN{} independent $6.5 \le M < 7$ earthquakes ($p = \RepP$). The conventional $\mu \pm 2\sigma$ rule flags \LitEvPWV{} of pre-event PWV windows and \LitQPWV{} of random quiet windows. Injection experiments exclude 3-day anomalies of 10~mm PWV or 1.5~TECU before more than 20--30\% of large earthquakes. We also show that the order-statistic false-alarm null is $(m+1)/(n+1)$ rather than $m/n$, an error that inflates significance in calibrated precursor tests.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -85,7 +85,109 @@ An event is a hit if any of its near stations (Arm 1), or its epicentre series (
 \subsection{Sensitivity and exclusion region}
 For each station, 3-day anomalies of amplitude $A$ (in units of that station's baseline spread) are injected into its own held-out quiet windows to obtain the recovery $r_s(A)$. If a fraction $f$ of earthquakes carried such an anomaly at all of their near stations, the expected number of event hits would be $\sum_e [f \max_s r_s(A) + (1-f) p_{0,e}]$. A point $(f, A)$ is excluded at 95\% if the observed hit count has probability below 0.05 under that alternative.
 
-%RESULTS%
+\section{Results}
+
+\subsection{Prior five-event benchmark}
+\label{sec:fiveevent}
+Before the census, the same tropospheric method was applied to five convenience-sampled events (2024 Noto, 2024 Hyuga-nada, 2025 Tibet--Nepal, 2019 Ridgecrest, 2023 Kahramanmara\c{s}; six stations, \NumCommonQuietWindows{} quiet windows). The held-out placebo false-alarm rate was \PlaceboFarRawOneSided{}, and \AllHits{} events were hits (95\% CI \AllCI). The largest pre-event excursions were reproduced by ERA5 ($r_Z = \AnomCorrMin$--$\AnomCorrMax$). These results motivated the census but cannot, with $n = 5$, exclude even a common precursor; they are a subset of it.
+
+\subsection{How a short baseline manufactures a precursor}
+\label{sec:artifact}
+Fig.~\ref{fig:artifact} uses the 2016 Kumamoto earthquake at station AIRA (85~km). Scored against an 85-day window that ends five days after the event, without removing the seasonal cycle, the pre-event window reaches $Z_{(2)} = 3.70$, above the station's locked 5\% threshold ($k^* = 3.05$). The same data scored against the guarded day-of-year baseline give $Z_{(2)} = 2.26$. Mean quiet-day PWV in the short window rises from 12.5~mm in February to 25.8~mm in April: the apparent precursor is the onset of the East Asian rainy season. The same construction appears in a fusion pipeline developed earlier in this project, whose three ``hits'' (Gorkha, Kumamoto and Hualien) were all April events; that pipeline is not used here.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{census_outputs/Fig_Seasonal_Artifact.png}
+\caption{(a) AIRA daily PWV before the 2016 Kumamoto earthquake, with the median of an 85-day non-deseasonalised window (dashed) and the guarded day-of-year climatology (solid). Shading: pre-event window $[-10,-1]$. (b) The same pre-event window scored against each baseline, with the station's locked threshold.}
+\label{fig:artifact}
+\end{figure}
+
+\subsection{Census: tropospheric water vapour}
+Fig.~\ref{fig:map} shows the census. The tropospheric arm scored \CenPairsPWV{} near-station pairs for \CenNevPWV{} events and \CtrlN{} far-control pairs. Of the \CenNevPWV{} events, \CenHitsPWV{} were hits against \CenExpPWV{} expected under the exact null ($p = \CenPPWV$; under the pre-registered null, \CenExpPWVpre{} expected, $p = \CenPPWVpre$). P1 is therefore not significant (Table~\ref{tab:tests}).
+
+The physical tests give the same answer (Fig.~\ref{fig:pwv}). Near stations were hits in \NearRate{} of pairs (\NearHits/\CenPairsPWV), far-control stations at $1.5$--$3\,R_D$ in \CtrlRate{} (\CtrlHits/\CtrlN); both exceed the exact null rate of \ExactRate{} slightly, which we attribute to residual non-stationarity that affects event-date windows irrespective of distance. The dose--response correlation is $\rho = \CenRho$ (95\% CI \CenRhoLo{} to \CenRhoHi), of the opposite sign to the LAIC prediction. Nearest-station and control $p$-values do not differ (Wilcoxon $p = \SNearP$, $n = \SNear$ pairs). The superposed-epoch stack stays inside its placebo band throughout $[-10,-1]$ (global $p = \SeaPPWV$); four consecutive days at $-18$ to $-15$ lie above the pointwise band, outside the tested window; with 41 lags and strong day-to-day autocorrelation such an excursion is not unusual, and it was not a pre-registered test.
+
+ERA5 accounts for most candidates. Of the \EraCand{} station pairs with $p < 0.10$, \EraAttr{} could be re-scored on GNSS$-$ERA5. Daily GNSS and ERA5 series correlate at a median $r = \EraR$, and the pre-event $Z_{(2)}$ values of the two correlate at $r = \EraRz$. Of \EraRaw{} raw hits among these candidates, \EraResid{} remain hits on the floored residual, about what a 5\% test produces by chance among \EraAttr{} trials.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{census_outputs/Fig_Census_Map.png}
+\caption{The census: declustered shallow $M \ge 7.0$ earthquakes of 2008--mid-2025 scored in the tropospheric arm (squares) and the ionospheric arm (circles, size by magnitude), the NGL near stations, and the far-control stations.}
+\label{fig:map}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{census_outputs/Fig_PWV_Census.png}
+\caption{Tropospheric arm. (a) Nearest-station pre-event $p$-values for \CenNevPWV{} events against the uniform null. (b) Superposed-epoch mean $Z$ at the nearest station with the 95\% band of 1000 placebo stacks. (c) $-\log_{10}p$ against distance in units of $R_D$ for near and far-control stations; black: bin means; dashed: null expectation.}
+\label{fig:pwv}
+\end{figure*}
+
+\subsection{Census: ionospheric TEC}
+The primary ionospheric test scored \CenNevIono{} of 176 epicentres; \GateExcl{} were excluded because the geomagnetic gate left fewer than 8 valid pre-event days. \CenHitsIono{} events were hits against \CenExpIono{} expected ($p = \CenPIono$). Without the gate, all \UngN{} events give \UngHits{} hits against \UngExp{} expected ($p = \UngP$). The stack stays within its placebo band (global $p = \SeaPIono$; Fig.~\ref{fig:iono}).
+
+One secondary variant, night-time $\Delta$VTEC, gave \NightHits{} hits against \NightExp{} expected ($p = \NightP$; $p = \NightPPre$ under the pre-registered null). The hits are spread over 12 dates and regions, split between enhancements and depletions, and occur on no consistent lead day. One is the 2011 March 9 $M$~7.3 foreshock of the Tohoku earthquake. Because a result of this kind is how single-event precursor claims arise, we tested it twice. First, an exploratory placebo test on the same dates at pseudo-epicentres shifted by $+120^\circ$, $180^\circ$ and $-120^\circ$ in longitude gave \PlaceboOneTwenty, \PlaceboOneEighty{} and \PlaceboMinusOneTwenty{} hits (real epicentres in the same code path: \PlaceboZero). Second, a replication on independent events, specified and hashed before scoring (Addendum~A of the plan): of \RepN{} declustered $6.5 \le M < 7.0$ earthquakes that are separated from every $M \ge 7$ event by more than 1000~km or 30 days, \RepK{} were night-time hits against \RepExp{} expected ($p = \RepP$; hit rate \RepRate), while the placebo epicentres of the same sample were hits in \RepPlaceboRate{} of cases. The night-time excess does not replicate.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{census_outputs/Fig_Iono_Census.png}
+\caption{Ionospheric arm (primary daily $\Delta$VTEC, geomagnetically gated). (a) Pre-event $p$-values for \CenNevIono{} epicentres. (b) Superposed-epoch mean $Z$ with the 95\% placebo band.}
+\label{fig:iono}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Event-level tests. Expected hits use the exact null $(m+1)/(n+1)$; pre-registered $m/n$ in brackets. One-sided Poisson--binomial $p$.}
+\label{tab:tests}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrl}
+\toprule
+\textbf{Test} & $n$ & \textbf{Hits} & \textbf{Expected} & $p$ \\
+\midrule
+P1 PWV (primary) & \CenNevPWV & \CenHitsPWV & \CenExpPWV{} [\CenExpPWVpre] & \CenPPWV{} [\CenPPWVpre] \\
+P2 $\Delta$VTEC, gated (primary) & \CenNevIono & \CenHitsIono & \CenExpIono{} [\CenExpIonopre] & \CenPIono{} [\CenPIonopre] \\
+$\Delta$VTEC, ungated & \UngN & \UngHits & \UngExp & \UngP \\
+$\Delta$VTEC, night, gated & \CenNevIono & \NightHits & \NightExp{} [\NightExpPre] & \NightP{} [\NightPPre] \\
+\quad replication, $6.5 \le M < 7$ & \RepN & \RepK & [\RepExp] & [\RepP] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{The conventional rule}
+Applied across the census, the trailing-30-day $\mu \pm 2\sigma$ rule (one anomalous day in $[-10,-1]$) flags \LitEvPWV{} of pre-event PWV windows and \LitQPWV{} of quiet windows, and \LitEvIono{} and \LitQIono{} for VTEC (Fig.~\ref{fig:lit}). A rule that fires before half of all large earthquakes also fires on nearly half of all random dates.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\columnwidth]{census_outputs/Fig_Literature_Rule.png}
+\caption{Fraction of 10-day windows flagged by the conventional trailing-30-day $\mu \pm 2\sigma$ rule before census earthquakes and in quiet windows at the same sites.}
+\label{fig:lit}
+\end{figure}
+
+\subsection{What the census excludes}
+Fig.~\ref{fig:exclusion} converts the null result into limits. A 3-day PWV anomaly of $2\sigma$ (about 10~mm at the median spread of \SpreadMM~mm) present at all near stations before 20\% or more of $M \ge 7$ earthquakes is excluded at 95\%, as is a $3\sigma$ (15~mm) anomaly before 10\% or more. For $\Delta$VTEC (median spread \SpreadTECU~TECU), $2\sigma$ (1.5~TECU) anomalies are excluded for 30\% or more of earthquakes and $3\sigma$ (2.2~TECU) anomalies for 10\% or more. Event hit rates are bounded at \CenCIhiPWV{} (PWV) and \CenCIhiIono{} (VTEC) at the 95\% upper Clopper--Pearson limit, i.e.\ at most \CenExcessPWV{} and \CenExcessIono{} above the null rate.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{census_outputs/Fig_Exclusion.png}
+\caption{Exclusion regions at 95\%: combinations of 3-day anomaly amplitude and the fraction of $M \ge 7$ earthquakes carrying it that are inconsistent with the observed census hit counts, from injection into each site's own quiet windows.}
+\label{fig:exclusion}
+\end{figure*}
+
+\section{Discussion}
+Neither arm shows a pre-seismic signal that survives calibration, and the physical predictions of LAIC fail where they can be tested: hits are as frequent at stations two Dobrovolsky radii away as within them, and as frequent at pseudo-epicentres as at real ones. Three methodological points follow.
+
+\emph{Controls, not thresholds, decide.} Even with held-out calibration, event-date windows were hits slightly more often than the nominal rate, at near and far stations alike. A study that compares an event window only with its own threshold would read this as a weak precursor. The far-control and placebo-epicentre comparisons show that it is not tied to the rupture.
+
+\emph{Secondary variants generate candidates; independent samples remove them.} The night-time result had a pre-registered-null $p$ of \NightPPre. Placed in a single-event narrative (the Tohoku foreshock is among its hits), it would read as a discovery. Correcting the null, comparing with placebo epicentres and replicating on new events each weakened it, and the replication was null.
+
+\emph{The order-statistic null.} A threshold set at the $m$-th largest of $n$ calibration scores is exceeded by a new score with probability $(m+1)/(n+1)$, not $m/n$. With tens to a few hundred calibration windows this is a 10--25\% relative difference. It is small per test but systematic across a census, and it inflated the significance of every count in our pre-registered analysis.
+
+\subsection{Limitations}
+Daily resolution cannot detect hour-scale effects such as the TEC change reported tens of minutes before the 2011 Tohoku earthquake; those require different methods. GIM resolution ($2.5^\circ \times 5^\circ$) smooths local ionospheric structure. NGL coverage favours well-instrumented regions (Japan, the Americas, the southwest Pacific). NGL PWV and ERA5 both draw on ECMWF fields, so the weather attribution is strong but not fully independent. The geomagnetic gate excluded 35\% of events from the primary ionospheric test (the ungated variant covers all of them). The replication sample has smaller magnitudes and preparation zones; we report its null result without using this to rescue or dismiss the discovery-sample excess. Finally, the analysis plan was written after the five-event benchmark; all tropospheric parameters were inherited unchanged from it.
+
+\section{Conclusion}
+Across \CenNevPWV{} declustered $M \ge 7$ earthquakes with GNSS water-vapour data and \UngN{} with ionospheric data, scored under a pre-registered, false-alarm-calibrated design, no tropospheric or ionospheric anomaly in the 10 days before rupture exceeds what is seen at far-field control stations, at placebo epicentres, and on random dates. The only nominally significant secondary result did not replicate on 182 independent earthquakes. The conventional $\mu \pm 2\sigma$ rule flags about half of all windows whether or not an earthquake follows. Any common precursor in daily GNSS PWV or GIM VTEC must be smaller than about $2\sigma$ (10~mm, 1.5~TECU) or present before fewer than 20--30\% of large earthquakes. We recommend that future precursor claims report quiet-window false-alarm rates, far-field and placebo controls, and an out-of-sample test, and we release the census pipeline for that purpose.
+
 
 \section*{Data and Code Availability}
 All inputs are public: USGS ComCat, NGL IGS20 SINEX\_TRO, CODE final GIMs (AIUB), NASA OMNI2 and ERA5. The census pipeline (\texttt{census/}), the five-event benchmark (\texttt{step13\_final\_pipeline.py}), the analysis plan, per-file SHA-256 provenance logs and every output table are available in the project repository. \texttt{python -m census.select} through \texttt{python -m census.stats} regenerate every number in this paper; \texttt{census\_numbers.tex} is written by the pipeline, not by hand.

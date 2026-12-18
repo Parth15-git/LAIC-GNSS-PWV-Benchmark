@@ -78,5 +78,42 @@ the S1 dose-response CI excludes zero with rho < 0, or (Arm 2) the S3 stack exce
 >= 2 consecutive pre-event days. Otherwise the result is reported as upper bounds (Clopper-Pearson on
 the excess hit rate and the S5 exclusion region).
 
-## 8. Deviations
-(none yet)
+## 8. Deviations (logged after scoring; the plan text above Section 8 is unchanged from commit 88581f8)
+- D1 (error correction, both versions reported). Section 4 set the null hit probability from the achieved
+  calibration FAR m/n. For the order-statistic threshold k* = q[m] a new exchangeable window exceeds k*
+  with probability (m+1)/(n+1), not m/n (about 6.0 % vs 4.8 % at n = 83). Empirically, placebo-epicentre
+  windows hit at 6.6 % and far-control stations at 8.1 %. Headline tests use (m+1)/(n+1); the
+  pre-registered m/n version is reported alongside. Station p-values were already exact and are unchanged.
+- D2 (exploratory, post hoc). After the `night_gated` secondary variant showed 12 vs 5.1 hits, a
+  placebo-epicentre test (longitude +120 / 180 / -120 deg, same dates) was added
+  (`census/explore_placebo_epicentre.py`). It is labelled exploratory in the paper.
+- D3 (confirmatory addendum). Addendum A (Section 9) was specified and its SHA-256 recorded
+  (`census_outputs/replication_preregistration_stamp.json`) before any replication event was scored; it was
+  committed to git afterwards, so its timing rests on that stamp, not on a commit.
+- D4 (implementation, no effect on results). NGL archives were parsed with a vectorised parser tested to
+  be identical to the Step 13 parser; placebo and replication runs use a vectorised GIM extractor, whose
+  shift-0 run reproduces 11 of the 12 discovery night-time hits (the difference is one event's quiet-window
+  exclusion list).
+- D5 (replication null). Replication scores store the achieved FAR but not n_cal, so R1 uses the m/n null;
+  this favours replication (smaller expected count) and R1 is still not significant.
+- Note: 61 of 176 events were excluded from the primary ionospheric test because the geomagnetic gate left
+  fewer than 8/10 valid pre-event days. This follows Section 3 as written; the ungated variant covers all 176.
+
+## 9. Addendum A: confirmatory replication of the night-time ionospheric excess
+Written after scoring the census (Section 8 deviations notwithstanding) and BEFORE scoring any event
+listed below. Motivation: secondary variant `night_gated` gave 12 event hits vs 5.1 expected
+(Poisson-binomial p = 0.0048, n = 115) while the primary P2 was null (5 vs 5.1). An exploratory
+placebo-epicentre check (same dates, longitude shifted by +120 / 180 / -120 deg) gave 6 / 9 / 4 hits
+(expected ~5.3). This is a discovery result and is treated as a hypothesis to be tested on new events.
+
+- Replication sample: USGS ComCat 6.5 <= M < 7.0, depth <= 70 km, 2008-01-01 <= origin < 2025-07-01.
+  Declustering as Section 1, applied within the M >= 6.5 catalogue. Independence from the discovery
+  sample: drop an event if any discovery (M >= 7.0) event lies within 1000 km and within 30 days
+  (before or after).
+- Scoring: identical to the `night_gated` secondary variant of Section 3 (same code, no parameter change),
+  plus the primary daily dVTEC for completeness.
+- R1 (confirmatory, one-sided, alpha = 0.05): night_gated event hits exceed the Poisson-binomial null.
+- R2 (descriptive): the same placebo-epicentre shifts (+120 / 180 / -120 deg) on the replication sample.
+- Interpretation: replication = R1 significant AND real-epicentre hit rate above every placebo shift.
+  A non-replication is reported as such; magnitude-dependence (smaller R_D) is stated as a caveat, not
+  used to rescue the hypothesis.
