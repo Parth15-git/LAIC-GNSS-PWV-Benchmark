@@ -50,9 +50,8 @@ python -m pytest tests/
 ```
 
 ## Compile the paper
-```bash
-pdflatex -output-directory=build main.tex && pdflatex -output-directory=build main.tex   # -> build/main.pdf
-```
+All three journal versions (IEEE TGRS, GRL, Seismica) and their PDFs: `python submissions/build_all.py`
+(see [`submissions/README.md`](submissions/README.md) for the per-journal checklist).
 
 ## Files
 - `ANALYSIS_PLAN_CENSUS.md` - pre-registered plan (committed before scoring, `88581f8`), addendum and deviations log.

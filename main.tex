@@ -207,31 +207,14 @@ The final-24-hour test reaches hourly (PWV) and 2-hourly (VTEC) resolution, but 
 Across \CenNevPWV{} declustered $M \ge 7$ earthquakes with GNSS water-vapour data and \UngN{} with ionospheric data, scored under a pre-registered, false-alarm-calibrated design, no tropospheric or ionospheric anomaly in the 10 days before rupture, or in its final 24 hours, exceeds what is seen at far-field control stations, at placebo epicentres, and on random dates. The only nominally significant secondary result did not replicate on 182 independent earthquakes. The conventional $\mu \pm 2\sigma$ rule flags about half of all windows whether or not an earthquake follows. Any common precursor in daily GNSS PWV or GIM VTEC must be smaller than about $2\sigma$ (10~mm, 1.5~TECU) or present before fewer than 20--30\% of large earthquakes. We recommend that future precursor claims report quiet-window false-alarm rates, far-field and placebo controls, and an out-of-sample test, and we release the census pipeline for that purpose.
 
 
-\section*{Data and Code Availability}
-All inputs are public: USGS ComCat, NGL IGS20 SINEX\_TRO, CODE final GIMs (AIUB), NASA OMNI2 and ERA5. The census pipeline (\texttt{census/}), the five-event benchmark (\texttt{step13\_final\_pipeline.py}), the analysis plan, per-file SHA-256 provenance logs and every output table are available in the project repository. \texttt{python -m census.select} through \texttt{python -m census.stats} and \texttt{python -m census.hourly} regenerate every number in this paper; \texttt{census\_numbers.tex} and \texttt{hourly\_numbers.tex} are written by the pipeline, not by hand.
+\section*{Acknowledgment}
+% TODO(author): review this disclosure and adjust it to describe your actual use of AI tools.
+Generative AI (Claude, Anthropic) was used to assist in auditing earlier analyses, writing and testing the analysis code, and drafting and editing the text. The author reviewed and verified all code, results and text and takes full responsibility for the content of this article.
 
-\begin{thebibliography}{99}
-\bibitem{pulinets2004} S.~Pulinets and K.~Boyarchuk, \emph{Ionospheric Precursors of Earthquakes}. Berlin, Germany: Springer, 2004.
-\bibitem{ouzounov2007} D.~Ouzounov \emph{et al.}, ``Outgoing long wave radiation variability from IR satellite data prior to major earthquakes,'' \emph{Tectonophysics}, vol.~431, pp.~211--220, 2007.
-\bibitem{xie2021} K.~Xie \emph{et al.}, ``Detecting seismo-ionospheric anomalies possibly associated with the 2019 Ridgecrest (California) earthquakes by GNSS, CSES, and Swarm observations,'' \emph{J. Geophys. Res. Space Phys.}, vol.~126, e2020JA028761, 2021.
-\bibitem{haider2024} S.~F.~Haider, M.~Shah, B.~Li, P.~Jamjareegulgarn, J.~F.~de~Oliveira-J\'{u}nior, and C.~Zhou, ``Synchronized and co-located ionospheric and atmospheric anomalies associated with the 2023 Mw 7.8 Turkey earthquake,'' \emph{Remote Sens.}, vol.~16, no.~2, 222, 2024, doi: 10.3390/rs16020222.
-\bibitem{akhoondzadeh2023} M.~Akhoondzadeh and D.~Marchetti, ``Study of the preparation phase of Turkey's powerful earthquake (6 February 2023) by a geophysical multi-parametric fuzzy inference system,'' \emph{Remote Sens.}, vol.~15, no.~9, 2224, 2023, doi: 10.3390/rs15092224.
-\bibitem{geller1997} R.~J.~Geller, ``Earthquake prediction: A critical review,'' \emph{Geophys. J. Int.}, vol.~131, pp.~425--450, 1997.
-\bibitem{zechar2008testing} J.~D.~Zechar and T.~H.~Jordan, ``Testing alarm-based earthquake predictions,'' \emph{Geophys. J. Int.}, vol.~172, no.~2, pp.~715--724, 2008.
-\bibitem{dobrovolsky1979} I.~P.~Dobrovolsky, S.~I.~Zubkov, and V.~I.~Miachkin, ``Estimation of the size of earthquake preparation zones,'' \emph{Pure Appl. Geophys.}, vol.~117, pp.~1025--1044, 1979.
-\bibitem{le2011} H.~Le, J.~Y.~Liu, and L.~Liu, ``A statistical analysis of ionospheric anomalies before 736 M6.0+ earthquakes during 2002--2010,'' \emph{J. Geophys. Res.}, vol.~116, A02303, 2011.
-\bibitem{thomas2017} J.~N.~Thomas, J.~Huard, and F.~Masci, ``A statistical study of global ionospheric map total electron content changes prior to occurrences of $M \ge 6.0$ earthquakes during 2000--2014,'' \emph{J. Geophys. Res. Space Phys.}, vol.~122, no.~2, pp.~2151--2161, 2017.
-\bibitem{cullen2024} L.~Cullen \emph{et al.}, ``A global analysis of pre-earthquake ionospheric anomalies,'' arXiv:2401.01773, 2024.
-\bibitem{jiao2022} Z.~Jiao and X.~Shan, ``Pre-seismic temporal integrated anomalies from multiparametric remote sensing data,'' \emph{Remote Sens.}, vol.~14, no.~10, 2343, 2022.
-\bibitem{bletery2023} Q.~Bletery and J.-M.~Nocquet, ``The precursory phase of large earthquakes,'' \emph{Science}, vol.~381, pp.~297--301, 2023.
-\bibitem{bletery2024} Q.~Bletery and J.-M.~Nocquet, ``Do large earthquakes start with a precursory phase of slow slip?,'' \emph{Seismica}, 2024.
-\bibitem{blewitt2018} G.~Blewitt, W.~C.~Hammond, and C.~Kreemer, ``Harnessing the GPS data explosion for interdisciplinary science,'' \emph{Eos}, vol.~99, 2018.
-\bibitem{boehm2006} J.~Boehm, B.~Werl, and H.~Schuh, ``Troposphere mapping functions for GPS and very long baseline interferometry from European Centre for Medium-Range Weather Forecasts operational analysis data,'' \emph{J. Geophys. Res.}, vol.~111, B02406, 2006.
-\bibitem{bevis1992} M.~Bevis \emph{et al.}, ``GPS meteorology: Remote sensing of atmospheric water vapor using the Global Positioning System,'' \emph{J. Geophys. Res.}, vol.~97, no.~D14, pp.~15787--15801, 1992.
-\bibitem{schaer1999} S.~Schaer, ``Mapping and predicting the Earth's ionosphere using the Global Positioning System,'' Ph.D. dissertation, Univ. Bern, Bern, Switzerland, 1999.
-\bibitem{king2005} J.~H.~King and N.~E.~Papitashvili, ``Solar wind spatial scales in and comparisons of hourly Wind and ACE plasma and magnetic field data,'' \emph{J. Geophys. Res.}, vol.~110, A02104, 2005.
-\bibitem{hersbach2020} H.~Hersbach \emph{et al.}, ``The ERA5 global reanalysis,'' \emph{Q. J. R. Meteorol. Soc.}, vol.~146, pp.~1999--2049, 2020.
-\bibitem{nosek2018} B.~A.~Nosek, C.~R.~Ebersole, A.~C.~DeHaven, and D.~T.~Mellor, ``The preregistration revolution,'' \emph{Proc. Natl. Acad. Sci. USA}, vol.~115, no.~11, pp.~2600--2606, 2018.
-\end{thebibliography}
+\section*{Data and Code Availability}
+All inputs are public: USGS ComCat \cite{data_comcat}, NGL IGS20 SINEX\_TRO \cite{blewitt2018}, CODE final GIMs \cite{data_code}, NASA OMNI2 \cite{data_omni} and ERA5 \cite{data_era5}. The census pipeline (\texttt{census/}), the five-event benchmark (\texttt{step13\_final\_pipeline.py}), the analysis plan, per-file SHA-256 provenance logs and every output table are available in the project repository. \texttt{python -m census.select} through \texttt{python -m census.stats} and \texttt{python -m census.hourly} regenerate every number in this paper; \texttt{census\_numbers.tex} and \texttt{hourly\_numbers.tex} are written by the pipeline, not by hand.
+
+\bibliographystyle{IEEEtran}
+\bibliography{submissions/refs}
 
 \end{document}

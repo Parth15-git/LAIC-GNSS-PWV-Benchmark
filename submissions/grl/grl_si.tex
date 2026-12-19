@@ -1,0 +1,62 @@
+% Supporting Information for the GRL submission (does not count toward the 12 publication units).
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,url}
+\usepackage{apacite}
+\graphicspath{{../../census_outputs/}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\input{../../census_numbers.tex}
+\input{../../hourly_numbers.tex}
+\input{../../paper_numbers.tex}
+
+\begin{document}
+\begin{center}
+{\large\bfseries Supporting Information for ``No Water-Vapor or Ionospheric Precursors Before Large Earthquakes in a Pre-Registered Global Census''}\\[0.8em]
+Parth Jichkar\\
+{\small Department of Electronics and Communication Engineering, MIT World Peace University, Pune, India}
+\end{center}
+
+\paragraph{Contents.} Text S1; Figures S1 to S3.
+
+\section*{Text S1. Methods in detail}
+
+\textbf{Pre-registration and deviations.} The analysis plan (\texttt{ANALYSIS\_PLAN\_CENSUS.md}) was committed to the project repository (commit \texttt{88581f8}) before any census outcome was scored. It discloses prior exposure: a five-event benchmark with the same tropospheric method (\AllHits{} hits, held-out placebo false-alarm rate \PlaceboFarRawOneSided) and one re-scored case (below). All tropospheric parameters were inherited from that benchmark. Two addenda, a replication on independent events (Addendum A) and the final-24-hour test (Addendum B), were specified and their SHA-256 recorded before scoring. Deviations are logged in the plan; the main one (D1) replaces the pre-registered null hit probability $m/n$ by the exact $(m+1)/(n+1)$, and both are reported.
+
+\textbf{Station selection.} NGL stations with records starting at least three years before and ending at least 30 days after the event are tried in order of distance within $R_D$, and the first three with at least 8 of 10 valid pre-event days and at least 30 held-out calibration windows are used. Only data availability enters this choice. The far-field control lies at 1.5--3\,$R_D$ (at most 6000~km) within $10^\circ$ of the epicenter latitude, closest to $2R_D$. Each station uses years $Y-4$ to $Y+1$ around the event year $Y$, and every archive is logged with its URL, size and SHA-256.
+
+\textbf{Tropospheric baseline.} Daily mean PWV requires at least 200 of 288 five-minute epochs. Day $t$ is standardized as $Z(t) = [X(t) - M(t)] / [1.4826\,\mathrm{MAD}(t)]$ over the reference set $\{t' : \delta_{\mathrm{DOY}}(t,t') \le 15,\ |t'-t| > 45\ \mathrm{d}\}$, with at least 30 reference days. The 45-day guard keeps storms out of their own baseline and keeps the baseline continuous across year boundaries.
+
+\textbf{Ionospheric baseline.} CODE maps are reduced to 12 epochs per day (even UTC hours) and interpolated bilinearly. Each 10-day window is standardized against the geomagnetically quiet days among the 28 days before it (at least 15), and the statistic is the second-largest $|Z|$. Night-time $\Delta$VTEC (local time 00--04~h) and the ungated series are secondary variants. Sixty-one of the 176 events were excluded from the gated primary test because the gate left fewer than 8 valid pre-event days.
+
+\textbf{Quiet windows and placebo stacks.} Quiet windows contain no $M \ge 5.5$ event within 300~km and no $M \ge 6.5$ event within 800~km of the site from 10 days before to 10 days after the window, and lie more than 30 days from any census event whose $R_D$ contains the site. Placebo stacks draw one held-out quiet window per event, 1000 times.
+
+\textbf{Weather attribution.} Candidates with $p < 0.10$ are re-scored on GNSS minus ERA5 total-column water vapor (Open-Meteo archive with the model pinned to ERA5, UTC daily means of at least 20 hours) with a 1.5~mm floor on the spread.
+
+\textbf{Exclusion region.} For each station, 3-day anomalies of amplitude $A$ (in units of its baseline spread) are injected into its held-out quiet windows to obtain the recovery $r_s(A)$. If a fraction $f$ of earthquakes carried such an anomaly at all near stations, the expected hit count is $\sum_e [f \max_s r_s(A) + (1-f)p_{0,e}]$, and $(f, A)$ is excluded if the observed count has probability below 0.05.
+
+\textbf{Final 24 hours.} Hourly PWV (at least 9 of 12 five-minute epochs) at the nearest station and 2-hourly $\Delta$VTEC are standardized against the same UTC hour on the 15 preceding days (at least 10 valid), removing the diurnal cycle. The statistic is the second-largest score over the 24~h before the origin time, calibrated on quiet 24-h windows ending at the same time of day (median \HrNcal{} and \HiNcal{} windows per site). Without the gate, \HuStorm{} of the \HuK{} $\Delta$VTEC hits fall in windows that touch a geomagnetically disturbed day, although only \HuStormFrac{} of windows do; the remaining \HuQuietK{} hits match the \HuQuietExp{} expected.
+
+\textbf{A short baseline manufactures a precursor.} Scored against an 85-day window that ends five days after the 2016 Kumamoto earthquake, without removing the seasonal cycle, the pre-event window at station AIRA reaches $Z_{(2)} = 3.70$, above the locked threshold of 3.05; against the guarded day-of-year baseline it gives 2.26 (Figure~S1). Mean quiet-day PWV in the short window rises from 12.5~mm in February to 25.8~mm in April.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{Fig_Seasonal_Artifact.png}
+\caption{(a) Daily PWV at AIRA before the 2016 Kumamoto earthquake with the median of an 85-day non-deseasonalized window (dashed) and the guarded day-of-year climatology (solid); shading marks the pre-event window. (b) The same pre-event window scored against each baseline, with the station's locked threshold.}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.6\textwidth]{Fig_Literature_Rule.png}
+\caption{Fraction of 10-day windows flagged by the trailing-30-day $\mu \pm 2\sigma$ rule before census earthquakes and in quiet windows at the same sites.}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{Fig_Hourly.png}
+\caption{Final 48 h before rupture: superposed-epoch mean of signed $Z$ for (a) hourly PWV at the nearest station (\HrN{} events) and (b) 2-hourly $\Delta$VTEC at geomagnetically quiet epicenters (\HiN{} events), with 95\% placebo bands. Shading marks the tested final 24 h.}
+\end{figure}
+
+\end{document}
